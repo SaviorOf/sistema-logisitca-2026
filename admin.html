@@ -6,22 +6,22 @@
     <title>DHL SmartChain — Control Center (Personal Autorizado)</title>
     <style>
         /* =========================================================================
-           DESIGN TOKENS & RESET — CONTROL CENTER CORPORATIVO DHL
+           DESIGN TOKENS & RESET — IDENTIDAD OFICIAL DHL (AMARILLO #FFCC00 Y ROJO #D40511)
            ========================================================================= */
         :root {
             --dhl-yellow: #FFCC00;
             --dhl-yellow-hover: #EAB308;
             --dhl-red: #D40511;
             --dhl-red-hover: #B3040E;
-            --sidebar-bg: #0F172A;
-            --sidebar-hover: #1E293B;
-            --bg-app: #F1F5F9;
+            --sidebar-bg: #141414;
+            --sidebar-hover: #262626;
+            --bg-app: #F4F4F5;
             --bg-card: #FFFFFF;
-            --border: #E2E8F0;
-            --border-strong: #CBD5E1;
-            --text-main: #0F172A;
-            --text-secondary: #334155;
-            --text-muted: #64748B;
+            --border: #E4E4E7;
+            --border-strong: #D4D4D8;
+            --text-main: #18181B;
+            --text-secondary: #3F3F46;
+            --text-muted: #71717A;
             --success: #059669;
             --success-bg: #ECFDF5;
             --info: #1D4ED8;
@@ -32,18 +32,14 @@
             --purple-bg: #F5F3FF;
             --danger: #DC2626;
             --danger-bg: #FEF2F2;
-            --radius: 12px;
-            --radius-sm: 8px;
-            --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-            --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08);
-            --shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.24);
+            --radius: 14px;
+            --radius-sm: 9px;
+            --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.09);
+            --shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.24);
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         html, body {
             height: 100%;
@@ -57,6 +53,36 @@
         .hidden { display: none !important; }
 
         /* =========================================================================
+           ANIMACIONES DE FLOTILLA Y PRESENCIA EN VIVO
+           ========================================================================= */
+        @keyframes planeFly {
+            0%, 100% { transform: translateY(0px) translateX(0px) rotate(-1deg); }
+            50% { transform: translateY(-5px) translateX(8px) rotate(1.5deg); }
+        }
+        @keyframes truckDrive {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(9px); }
+        }
+        @keyframes pulseLive {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+            50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+        }
+
+        .anim-plane { animation: planeFly 3.6s ease-in-out infinite; }
+        .anim-truck { animation: truckDrive 2.8s ease-in-out infinite; }
+
+        .presence-dot {
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+        .presence-dot.online { background: #10B981; animation: pulseLive 1.8s infinite; }
+        .presence-dot.offline { background: #A1A1AA; }
+
+        /* =========================================================================
            BOTONES, FORMULARIOS, ALERTAS Y BADGES
            ========================================================================= */
         .btn {
@@ -67,70 +93,48 @@
             padding: 9px 15px;
             border-radius: var(--radius-sm);
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
-            border: 1px solid transparent;
+            border: 1.5px solid transparent;
             transition: all 0.16s ease;
             text-decoration: none;
             line-height: 1.2;
             font-family: inherit;
         }
-
         .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-        .btn-primary { background: var(--dhl-red); color: #FFFFFF; }
-        .btn-primary:hover:not(:disabled) { background: var(--dhl-red-hover); }
-        .btn-yellow { background: var(--dhl-yellow); color: #0F172A; font-weight: 700; }
-        .btn-yellow:hover:not(:disabled) { background: var(--dhl-yellow-hover); }
-        .btn-dark { background: #0F172A; color: #FFFFFF; }
-        .btn-dark:hover:not(:disabled) { background: #1E293B; }
+        .btn-primary { background: var(--dhl-red); color: #FFFFFF; box-shadow: 0 3px 10px rgba(212, 5, 17, 0.25); }
+        .btn-primary:hover:not(:disabled) { background: var(--dhl-red-hover); transform: translateY(-1px); }
+        .btn-yellow { background: var(--dhl-yellow); color: #18181B; border-color: #EAB308; box-shadow: 0 3px 10px rgba(255, 204, 0, 0.35); }
+        .btn-yellow:hover:not(:disabled) { background: var(--dhl-yellow-hover); transform: translateY(-1px); }
+        .btn-dark { background: #18181B; color: #FFCC00; }
+        .btn-dark:hover:not(:disabled) { background: #27272A; }
         .btn-outline { background: #FFFFFF; color: var(--text-main); border-color: var(--border-strong); }
-        .btn-outline:hover:not(:disabled) { background: #F8FAFC; border-color: #94A3B8; }
-        .btn-danger-outline { background: #FFFFFF; color: var(--danger); border-color: #FECACA; }
-        .btn-danger-outline:hover:not(:disabled) { background: var(--danger-bg); border-color: var(--danger); }
+        .btn-outline:hover:not(:disabled) { background: #FFFBEB; border-color: var(--dhl-red); color: var(--dhl-red); }
 
         .btn-sm { padding: 6px 12px; font-size: 12px; }
         .btn-xs { padding: 4px 9px; font-size: 11.5px; }
 
-        .form-group { margin-bottom: 14px; }
-        .form-label {
-            display: block;
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--text-secondary);
-            margin-bottom: 5px;
-        }
-
+        .form-group { margin-bottom: 13px; }
+        .form-label { display: block; font-size: 12px; font-weight: 700; color: var(--text-secondary); margin-bottom: 4px; }
         .form-control {
             width: 100%;
             padding: 9px 12px;
             font-size: 13px;
             color: var(--text-main);
             background: #FFFFFF;
-            border: 1px solid var(--border-strong);
+            border: 1.5px solid var(--border-strong);
             border-radius: var(--radius-sm);
             outline: none;
             transition: border-color 0.15s, box-shadow 0.15s;
             font-family: inherit;
         }
-
-        .form-control:focus {
-            border-color: var(--dhl-red);
-            box-shadow: 0 0 0 3px rgba(212, 5, 17, 0.1);
-        }
-
+        .form-control:focus { border-color: var(--dhl-red); box-shadow: 0 0 0 3px rgba(212, 5, 17, 0.12); }
         textarea.form-control { resize: vertical; min-height: 76px; }
 
-        .alert {
-            padding: 11px 14px;
-            border-radius: var(--radius-sm);
-            font-size: 12.5px;
-            font-weight: 500;
-            line-height: 1.45;
-        }
-
-        .alert-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid #FECACA; }
-        .alert-info { background: var(--info-bg); color: var(--info); border: 1px solid #BFDBFE; }
-        .alert-warning { background: var(--warning-bg); color: var(--warning); border: 1px solid #FDE68A; }
+        .alert { padding: 11px 14px; border-radius: var(--radius-sm); font-size: 12.5px; font-weight: 600; line-height: 1.45; }
+        .alert-danger { background: var(--danger-bg); color: var(--danger); border: 1.5px solid #FECACA; }
+        .alert-info { background: var(--info-bg); color: var(--info); border: 1.5px solid #BFDBFE; }
+        .alert-warning { background: var(--warning-bg); color: #92400E; border: 1.5px solid #F59E0B; }
 
         .badge {
             display: inline-flex;
@@ -139,202 +143,123 @@
             padding: 3px 10px;
             border-radius: 999px;
             font-size: 11px;
-            font-weight: 700;
+            font-weight: 800;
             white-space: nowrap;
         }
-
+        .badge-dhl { background: var(--dhl-yellow); color: var(--dhl-red); border: 1px solid #EAB308; }
         .badge-green { background: var(--success-bg); color: var(--success); border: 1px solid #A7F3D0; }
         .badge-blue { background: var(--info-bg); color: var(--info); border: 1px solid #BFDBFE; }
         .badge-yellow { background: var(--warning-bg); color: var(--warning); border: 1px solid #FDE68A; }
         .badge-purple { background: var(--purple-bg); color: var(--purple); border: 1px solid #DDD6FE; }
         .badge-red { background: var(--danger-bg); color: var(--danger); border: 1px solid #FECACA; }
-        .badge-gray { background: #F1F5F9; color: #334155; border: 1px solid #CBD5E1; }
+        .badge-gray { background: #F4F4F5; color: #3F3F46; border: 1px solid #D4D4D8; }
 
         .pwd-mono {
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            background: #F1F5F9;
+            background: #F4F4F5;
             padding: 2px 7px;
             border-radius: 5px;
             font-size: 12px;
-            color: #0F172A;
+            color: #18181B;
+            font-weight: 700;
         }
 
         /* =========================================================================
-           1. PANTALLA DE LOGIN CORPORATIVO 50/50
+           1. PANTALLA DE LOGIN CORPORATIVO (AMARILLO Y ROJO DHL)
            ========================================================================= */
         #auth-screen {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: 1.05fr 0.95fr;
             height: 100vh;
             width: 100vw;
             background: #FFFFFF;
         }
 
         .auth-left {
-            background: linear-gradient(155deg, #0F172A 0%, #1E293B 55%, #3B0712 100%);
-            color: #FFFFFF;
-            padding: 52px 58px;
+            background: linear-gradient(155deg, #FFCC00 0%, #FACC15 50%, #EAB308 100%);
+            color: #18181B;
+            padding: 46px 54px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             position: relative;
             overflow: hidden;
+            border-right: 6px solid var(--dhl-red);
         }
 
-        .auth-left::before {
+        .auth-left::after {
             content: '';
             position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 6px;
-            background: linear-gradient(90deg, var(--dhl-yellow) 0%, var(--dhl-yellow) 68%, var(--dhl-red) 68%, var(--dhl-red) 100%);
+            bottom: 0; left: 0; right: 0;
+            height: 12px;
+            background: repeating-linear-gradient(-45deg, var(--dhl-red), var(--dhl-red) 18px, #18181B 18px, #18181B 36px);
         }
 
-        .auth-brand {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            position: relative;
-            z-index: 2;
-        }
-
-        .auth-hero {
-            position: relative;
-            z-index: 2;
-            max-width: 500px;
-        }
+        .auth-brand { display: flex; align-items: center; gap: 14px; position: relative; z-index: 2; }
+        .auth-hero { position: relative; z-index: 2; max-width: 520px; }
 
         .auth-pill {
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            background: rgba(255, 204, 0, 0.14);
-            color: var(--dhl-yellow);
-            border: 1px solid rgba(255, 204, 0, 0.35);
-            padding: 5px 12px;
+            background: var(--dhl-red);
+            color: #FFFFFF;
+            padding: 6px 14px;
             border-radius: 999px;
             font-size: 11px;
-            font-weight: 700;
+            font-weight: 800;
             letter-spacing: 0.7px;
             text-transform: uppercase;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
 
-        .auth-hero h1 {
-            font-size: 36px;
-            font-weight: 800;
-            line-height: 1.15;
-            letter-spacing: -0.02em;
-            margin-bottom: 14px;
-        }
+        .auth-hero h1 { font-size: 36px; font-weight: 900; line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 14px; }
+        .auth-hero h1 span { color: var(--dhl-red); text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 4px; }
+        .auth-hero p { font-size: 14px; color: #27272A; font-weight: 500; line-height: 1.6; margin-bottom: 22px; }
 
-        .auth-hero h1 span { color: var(--dhl-yellow); }
+        .auth-feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .auth-feature-card { background: #18181B; color: #FFFFFF; border-radius: var(--radius-sm); padding: 13px; border-bottom: 4px solid var(--dhl-red); }
+        .auth-feature-card strong { display: block; font-size: 15px; color: var(--dhl-yellow); margin-bottom: 3px; }
+        .auth-feature-card span { font-size: 11px; color: #E4E4E7; }
 
-        .auth-hero p {
-            font-size: 14px;
-            color: #CBD5E1;
-            line-height: 1.65;
-            margin-bottom: 26px;
-        }
-
-        .auth-feature-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-        }
-
-        .auth-feature-card {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: var(--radius-sm);
-            padding: 13px;
-        }
-
-        .auth-feature-card strong {
-            display: block;
-            font-size: 16px;
-            color: var(--dhl-yellow);
-            margin-bottom: 3px;
-        }
-
-        .auth-feature-card span {
-            font-size: 11px;
-            color: #94A3B8;
-        }
-
-        .auth-right {
-            background: var(--bg-app);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 36px;
-        }
-
+        .auth-right { background: #FAFAFA; display: flex; align-items: center; justify-content: center; padding: 36px; }
         .auth-card {
             width: 100%;
-            max-width: 430px;
+            max-width: 440px;
             background: #FFFFFF;
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 34px;
+            border: 2px solid var(--border);
+            border-top: 6px solid var(--dhl-red);
+            border-radius: 16px;
+            padding: 32px;
             box-shadow: var(--shadow-md);
         }
 
-        .demo-box {
-            margin-top: 20px;
-            padding: 13px 14px;
-            background: #F8FAFC;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            font-size: 12px;
-            color: var(--text-secondary);
-            line-height: 1.6;
-        }
-
         /* =========================================================================
-           2. LAYOUT PRINCIPAL (SIDEBAR + TOPBAR + CONTENIDO)
+           2. LAYOUT PRINCIPAL (SIDEBAR + TOPBAR AMARILLA DHL + CONTENIDO)
            ========================================================================= */
-        #app-shell {
-            display: grid;
-            grid-template-columns: 264px 1fr;
-            height: 100vh;
-            width: 100vw;
-        }
+        #app-shell { display: grid; grid-template-columns: 268px 1fr; height: 100vh; width: 100vw; }
 
         .sidebar {
             background: var(--sidebar-bg);
             color: #FFFFFF;
             display: flex;
             flex-direction: column;
-            border-right: 1px solid #1E293B;
+            border-right: 3px solid var(--dhl-red);
             height: 100vh;
         }
 
         .sidebar-header {
-            height: 64px;
-            padding: 0 20px;
+            height: 66px;
+            padding: 0 18px;
             display: flex;
             align-items: center;
             gap: 11px;
-            border-bottom: 1px solid #1E293B;
+            background: #09090B;
+            border-bottom: 2px solid var(--dhl-yellow);
         }
 
-        .sidebar-nav {
-            padding: 16px 12px;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            overflow-y: auto;
-        }
-
-        .nav-section-label {
-            font-size: 10.5px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.9px;
-            color: #64748B;
-            padding: 10px 12px 5px;
-        }
+        .sidebar-nav { padding: 14px 12px; flex: 1; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; }
+        .nav-section-label { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.9px; color: #A1A1AA; padding: 10px 12px 4px; }
 
         .nav-item {
             display: flex;
@@ -342,9 +267,9 @@
             gap: 11px;
             padding: 10px 13px;
             border-radius: var(--radius-sm);
-            color: #CBD5E1;
+            color: #E4E4E7;
             font-size: 13.5px;
-            font-weight: 500;
+            font-weight: 600;
             cursor: pointer;
             border: none;
             background: transparent;
@@ -353,78 +278,39 @@
             transition: all 0.15s ease;
             font-family: inherit;
         }
+        .nav-item svg { width: 18px; height: 18px; flex-shrink: 0; }
+        .nav-item:hover { background: var(--sidebar-hover); color: var(--dhl-yellow); }
+        .nav-item.active { background: var(--dhl-yellow); color: #18181B; font-weight: 800; }
+        .nav-item.active svg { stroke: var(--dhl-red); }
 
-        .nav-item svg { width: 18px; height: 18px; flex-shrink: 0; opacity: 0.85; }
-        .nav-item:hover { background: var(--sidebar-hover); color: #FFFFFF; }
-        .nav-item.active { background: var(--dhl-yellow); color: #0F172A; font-weight: 700; }
-        .nav-item.active svg { opacity: 1; stroke: #0F172A; }
+        .sidebar-footer { padding: 14px 16px; border-top: 1px solid #27272A; background: #09090B; }
+        .sync-pill { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; color: #E4E4E7; }
+        .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #10B981; }
 
-        .sidebar-footer {
-            padding: 14px 16px;
-            border-top: 1px solid #1E293B;
-        }
-
-        .sync-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            font-size: 12px;
-            font-weight: 600;
-            color: #E2E8F0;
-        }
-
-        .sync-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #10B981;
-            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
-        }
-
-        .main-wrapper {
-            display: flex;
-            flex-direction: column;
-            height: 100vh;
-            overflow: hidden;
-        }
+        .main-wrapper { display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
 
         .topbar {
-            height: 64px;
-            min-height: 64px;
-            background: #FFFFFF;
-            border-bottom: 1px solid var(--border);
-            padding: 0 26px;
+            height: 66px;
+            min-height: 66px;
+            background: var(--dhl-yellow);
+            border-bottom: 4px solid var(--dhl-red);
+            padding: 0 24px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 14px;
         }
 
-        .topbar-title {
-            font-size: 17.5px;
-            font-weight: 800;
-            color: var(--text-main);
-        }
-
-        .topbar-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .quick-search-wrap {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
+        .topbar-title { font-size: 18px; font-weight: 900; color: #18181B; display: flex; align-items: center; gap: 10px; }
+        .topbar-actions { display: flex; align-items: center; gap: 9px; }
 
         .staff-pill {
             display: flex;
             align-items: center;
             gap: 9px;
             padding: 4px 12px 4px 5px;
-            background: #F8FAFC;
-            border: 1px solid var(--border);
+            background: #FFFFFF;
+            border: 1.5px solid #18181B;
             border-radius: 999px;
         }
 
@@ -435,29 +321,37 @@
             background: var(--dhl-red);
             color: var(--dhl-yellow);
             font-size: 11px;
-            font-weight: 800;
+            font-weight: 900;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
-        .main-scroll {
-            flex: 1;
-            overflow-y: auto;
-            padding: 22px 26px 36px;
-        }
+        .main-scroll { flex: 1; overflow-y: auto; padding: 20px 26px 36px; }
+        .content-wrap { max-width: 1440px; margin: 0 auto; }
 
-        .content-wrap {
-            max-width: 1400px;
-            margin: 0 auto;
+        /* Banner Interactivo Control Center */
+        .dhl-ops-banner {
+            background: linear-gradient(120deg, #18181B 0%, #27272A 55%, #3B0712 100%);
+            color: #FFFFFF;
+            border-radius: var(--radius);
+            border-left: 6px solid var(--dhl-yellow);
+            border-right: 6px solid var(--dhl-red);
+            padding: 15px 22px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            box-shadow: var(--shadow-md);
         }
 
         /* =========================================================================
-           TARJETAS, KPIS, TABLAS, TIMELINE Y SUBPESTAÑAS
+           TARJETAS, KPIS, TABLAS, PICKING Y SUBPESTAÑAS
            ========================================================================= */
         .card {
             background: var(--bg-card);
-            border: 1px solid var(--border);
+            border: 1.5px solid var(--border);
             border-radius: var(--radius);
             padding: 20px;
             box-shadow: var(--shadow-sm);
@@ -472,68 +366,25 @@
             flex-wrap: wrap;
         }
 
-        .card-title {
-            font-size: 15px;
-            font-weight: 700;
-            color: var(--text-main);
-        }
+        .card-title { font-size: 15.5px; font-weight: 800; color: var(--text-main); }
 
-        .kpi-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 16px;
-            margin-bottom: 20px;
-        }
-
+        .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 20px; }
         .kpi-card {
             background: #FFFFFF;
-            border: 1px solid var(--border);
+            border: 1.5px solid var(--border);
+            border-top: 4px solid var(--dhl-yellow);
             border-radius: var(--radius);
-            padding: 18px;
+            padding: 16px 18px;
             box-shadow: var(--shadow-sm);
         }
+        .kpi-label { font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; text-transform: uppercase; }
+        .kpi-val { font-size: 23px; font-weight: 900; color: var(--text-main); letter-spacing: -0.02em; }
 
-        .kpi-label {
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--text-muted);
-            margin-bottom: 6px;
-        }
-
-        .kpi-val {
-            font-size: 24px;
-            font-weight: 800;
-            color: var(--text-main);
-            letter-spacing: -0.02em;
-        }
-
-        .grid-2-uneven {
-            display: grid;
-            grid-template-columns: 1.45fr 0.85fr;
-            gap: 20px;
-            align-items: start;
-        }
-
-        .grid-2-equal {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            align-items: start;
-        }
-
-        .grid-users {
-            display: grid;
-            grid-template-columns: 1.1fr 1fr;
-            gap: 20px;
-            align-items: start;
-        }
-
-        .grid-dir-staff {
-            display: grid;
-            grid-template-columns: 1.55fr 0.9fr;
-            gap: 20px;
-            align-items: start;
-        }
+        .grid-2-uneven { display: grid; grid-template-columns: 1.45fr 0.85fr; gap: 20px; align-items: start; }
+        .grid-2-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+        .grid-users { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; align-items: start; }
+        .grid-warehouse-admin { display: grid; grid-template-columns: 350px 1fr; gap: 20px; align-items: start; }
+        .grid-dir-staff { display: grid; grid-template-columns: 1.55fr 0.9fr; gap: 20px; align-items: start; }
 
         .table-wrap { width: 100%; overflow-x: auto; }
         table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
@@ -541,72 +392,73 @@
             text-align: left;
             padding: 10px 11px;
             font-size: 11px;
-            font-weight: 700;
+            font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.45px;
-            color: var(--text-muted);
-            background: #F8FAFC;
-            border-bottom: 1px solid var(--border);
+            color: #18181B;
+            background: #FEF9C3;
+            border-bottom: 2px solid var(--dhl-yellow);
         }
-        td {
-            padding: 11px;
-            border-bottom: 1px solid var(--border);
-            vertical-align: middle;
-        }
-        tbody tr:hover { background: #F8FAFC; }
+        td { padding: 11px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+        tbody tr:hover { background: #FFFBEB; }
 
         .user-row-selectable { cursor: pointer; }
-        .selected-row { background: #FFFDF5 !important; box-shadow: inset 3px 0 0 var(--dhl-red); }
+        .selected-row { background: #FFFBEB !important; box-shadow: inset 4px 0 0 var(--dhl-red); }
 
         .status-bar-row { margin-bottom: 12px; }
         .status-bar-top { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 5px; }
-        .status-bar-track { width: 100%; height: 8px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+        .status-bar-track { width: 100%; height: 8px; background: #E4E4E7; border-radius: 999px; overflow: hidden; }
         .status-bar-fill { height: 100%; background: var(--dhl-red); border-radius: 999px; }
 
         .subtabs {
             display: inline-flex;
-            background: #E2E8F0;
+            background: #E4E4E7;
             padding: 4px;
             border-radius: var(--radius-sm);
             margin-bottom: 16px;
             gap: 4px;
         }
-
         .subtab {
             border: none;
             background: transparent;
             padding: 7px 14px;
             border-radius: 6px;
             font-size: 12.5px;
-            font-weight: 700;
+            font-weight: 800;
             color: var(--text-secondary);
             cursor: pointer;
             font-family: inherit;
         }
-
-        .subtab.active {
-            background: #FFFFFF;
-            color: var(--text-main);
-            box-shadow: var(--shadow-sm);
-        }
+        .subtab.active { background: var(--dhl-yellow); color: #18181B; box-shadow: var(--shadow-sm); }
 
         .tl-event {
-            border-left: 3px solid var(--dhl-yellow);
+            border-left: 4px solid var(--dhl-red);
             padding: 8px 12px;
-            background: #F8FAFC;
+            background: #FFFBEB;
             border-radius: 0 8px 8px 0;
             margin-bottom: 10px;
         }
-
-        .tl-event-title { font-size: 13px; font-weight: 700; color: var(--text-main); }
+        .tl-event-title { font-size: 13px; font-weight: 800; color: var(--text-main); }
         .tl-event-meta { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
 
         .inline-order-card {
-            border: 1px solid var(--border);
+            border: 1.5px solid var(--border);
             border-radius: var(--radius-sm);
-            padding: 13px;
+            padding: 12px;
             margin-bottom: 10px;
-            background: #F8FAFC;
+            background: #FAFAFA;
+        }
+
+        .admin-pick-row {
+            display: grid;
+            grid-template-columns: 1.6fr 0.7fr 95px;
+            gap: 8px;
+            align-items: center;
+            padding: 8px 10px;
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 6px;
         }
 
         /* =========================================================================
@@ -615,7 +467,7 @@
         .modal-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(15, 23, 42, 0.62);
+            background: rgba(24, 24, 27, 0.68);
             backdrop-filter: blur(2px);
             display: flex;
             align-items: center;
@@ -626,24 +478,24 @@
 
         .modal-box {
             background: #FFFFFF;
-            border-radius: 14px;
+            border-radius: 16px;
             width: 100%;
-            max-width: 540px;
+            max-width: 600px;
             max-height: 92vh;
             overflow-y: auto;
             box-shadow: var(--shadow-lg);
-            border: 1px solid var(--border);
+            border: 2px solid #18181B;
         }
 
         .modal-header {
             padding: 15px 20px;
-            border-bottom: 1px solid var(--border);
+            background: var(--dhl-yellow);
+            border-bottom: 3px solid var(--dhl-red);
             display: flex;
             align-items: center;
             justify-content: space-between;
             position: sticky;
             top: 0;
-            background: #FFFFFF;
             z-index: 5;
         }
 
@@ -653,27 +505,37 @@
             width: 30px;
             height: 30px;
             border-radius: 7px;
-            border: none;
-            background: #F1F5F9;
+            border: 1.5px solid #18181B;
+            background: #FFFFFF;
             cursor: pointer;
             font-size: 14px;
+            font-weight: 800;
         }
 
         .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
 
         #toast {
             position: fixed;
             bottom: 22px;
             right: 22px;
-            background: #0F172A;
+            background: #18181B;
             color: #FFFFFF;
             padding: 12px 18px;
             border-radius: var(--radius-sm);
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 700;
             box-shadow: var(--shadow-lg);
-            border-left: 4px solid var(--dhl-yellow);
+            border-left: 5px solid var(--dhl-yellow);
+            border-bottom: 2px solid var(--dhl-red);
             z-index: 2000;
+        }
+
+        @media (max-width: 1024px) {
+            #auth-screen, #app-shell, .kpi-grid, .grid-2-uneven, .grid-2-equal, .grid-users, .grid-warehouse-admin, .grid-dir-staff {
+                grid-template-columns: 1fr;
+            }
+            .sidebar { display: none; }
         }
 
         @media print {
@@ -692,58 +554,61 @@
 <body>
 
     <!-- =========================================================================
-         1. ACCESO EXCLUSIVO PERSONAL AUTORIZADO DHL
+         1. ACCESO EXCLUSIVO PERSONAL AUTORIZADO DHL (AMARILLO Y ROJO DHL)
          ========================================================================= -->
     <section id="auth-screen">
         <div class="auth-left">
             <div class="auth-brand">
-                <svg width="96" height="32" viewBox="0 0 96 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect width="96" height="32" rx="4" fill="#FFCC00"/>
-                    <path d="M10 22L14 10H23C27 10 29 12 28 16C27 20 24 22 19 22H10ZM16.5 18.5H19.5C21.5 18.5 22.8 17.6 23.3 16C23.8 14.4 22.9 13.5 20.9 13.5H18L16.5 18.5Z" fill="#D40511"/>
-                    <path d="M32 22L36 10H41L39.5 14.5H45.5L47 10H52L48 22H43L44.5 17.5H38.5L37 22H32Z" fill="#D40511"/>
-                    <path d="M55 22L59 10H64L61.2 18.5H68.5L67.3 22H55Z" fill="#D40511"/>
-                    <path d="M72 13H86L85.3 15H71.3L72 13ZM70.5 17H84.5L83.8 19H69.8L70.5 17Z" fill="#D40511"/>
+                <svg width="110" height="36" viewBox="0 0 96 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="96" height="32" rx="4" fill="#D40511"/>
+                    <path d="M10 22L14 10H23C27 10 29 12 28 16C27 20 24 22 19 22H10ZM16.5 18.5H19.5C21.5 18.5 22.8 17.6 23.3 16C23.8 14.4 22.9 13.5 20.9 13.5H18L16.5 18.5Z" fill="#FFCC00"/>
+                    <path d="M32 22L36 10H41L39.5 14.5H45.5L47 10H52L48 22H43L44.5 17.5H38.5L37 22H32Z" fill="#FFCC00"/>
+                    <path d="M55 22L59 10H64L61.2 18.5H68.5L67.3 22H55Z" fill="#FFCC00"/>
+                    <path d="M72 13H86L85.3 15H71.3L72 13ZM70.5 17H84.5L83.8 19H69.8L70.5 17Z" fill="#FFCC00"/>
                 </svg>
                 <div>
-                    <div style="font-size: 17px; font-weight: 800;">DHL Control Center</div>
-                    <div style="font-size: 11px; color: #94A3B8; letter-spacing: 0.8px; text-transform: uppercase;">Supply Chain Operations</div>
+                    <div style="font-size: 19px; font-weight: 900; color: #18181B;">DHL Control Center</div>
+                    <div style="font-size: 11px; color: #D40511; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase;">Supply Chain &amp; Express Operations</div>
                 </div>
             </div>
 
             <div class="auth-hero">
-                <div class="auth-pill">Acceso Restringido · Personal DHL</div>
-                <h1>Gestión centralizada de <span>operaciones en la nube</span></h1>
+                <div class="auth-pill">Acceso Restringido · Personal Autorizado DHL</div>
+                <h1>Torre de Control de <span>Bodegas y Flotilla DHL</span></h1>
                 <p>
-                    Supervisa clientes, pedidos, trazabilidad en vivo y auditoría corporativa desde cualquier equipo. Cada cambio de estatus o comentario se sincroniza automáticamente con el portal de clientes.
+                    Administra inventarios de marcas en bodega Supply Chain, ejecuta despachos en nombre de clientes hacia DHL Express, monitorea actividad en tiempo real y conserva el historial íntegro sin borrado de registros.
                 </p>
 
                 <div class="auth-feature-grid">
                     <div class="auth-feature-card">
-                        <strong>Tiempo Real</strong>
-                        <span>Nube compartida</span>
+                        <strong>Cero Borrado</strong>
+                        <span>Trazabilidad permanente</span>
                     </div>
                     <div class="auth-feature-card">
-                        <strong>Control Total</strong>
-                        <span>Guías y clientes</span>
+                        <strong>Bodegas SKU</strong>
+                        <span>Control de stock cliente</span>
                     </div>
                     <div class="auth-feature-card">
-                        <strong>Auditoría</strong>
-                        <span>Bitácora permanente</span>
+                        <strong>Presencia Viva</strong>
+                        <span>Actividad de marcas</span>
                     </div>
                 </div>
             </div>
 
-            <div style="font-size: 12px; color: #94A3B8; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 14px; display: flex; justify-content: space-between;">
-                <span>DHL Supply Chain · Control Center</span>
-                <span>Sincronización Cloud Activa</span>
+            <div style="font-size: 12px; color: #18181B; font-weight: 700; border-top: 2px solid rgba(24,24,27,0.15); padding-top: 12px; display: flex; justify-content: space-between; position: relative; z-index: 2;">
+                <span>DHL Supply Chain · Torre de Control Corporativa</span>
+                <span>Auditoría Inmutable Activa</span>
             </div>
         </div>
 
         <div class="auth-right">
             <div class="auth-card">
-                <h2 style="font-size: 22px; font-weight: 800; margin-bottom: 4px;">Personal Autorizado DHL</h2>
-                <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">
-                    Ingresa tus credenciales corporativas autorizadas para administrar el sistema.
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px;">
+                    <h2 style="font-size: 21px; font-weight: 900; color: #18181B;">Personal Autorizado</h2>
+                    <span class="badge badge-dhl">CONTROL CENTER</span>
+                </div>
+                <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 18px;">
+                    Ingresa tus credenciales corporativas autorizadas por DHL.
                 </p>
 
                 <div id="auth-error" class="alert alert-danger hidden" style="margin-bottom: 14px;"></div>
@@ -758,95 +623,96 @@
                         <input type="password" id="staff-password" class="form-control" placeholder="••••••••••••" required>
                     </div>
                     <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 14px; margin-top: 4px;">
-                        Acceder al Control Center
+                        Entrar al Control Center
                     </button>
                 </form>
 
-                <div class="demo-box">
-                    <strong>Control de Acceso Corporativo:</strong><br>
-                    • Conectado a la <strong>base de datos en la nube</strong> compartida con el portal de clientes.<br>
-                    • Solo el administrador maestro (<code>admin.dhl.supplychain@gmail.com</code>) puede registrar nuevas cuentas de personal autorizado.
+                <div style="margin-top: 18px; padding: 12px; background: #FFFBEB; border: 1.5px solid #FDE68A; border-radius: 9px; font-size: 12px; color: #78350F; line-height: 1.5;">
+                    <strong>Política Operativa y Seguridad DHL:</strong><br>
+                    • Ningún dato, cuenta, producto o pedido puede eliminarse del sistema.<br>
+                    • El alta de nuevos operadores está restringida exclusivamente a la Dirección Maestra de Operaciones bajo protocolo de auditoría.
                 </div>
             </div>
         </div>
     </section>
 
     <!-- =========================================================================
-         2. PANEL PRINCIPAL DEL CONTROL CENTER
+         2. PANEL PRINCIPAL DEL CONTROL CENTER (PERSONAL AUTORIZADO DHL)
          ========================================================================= -->
     <div id="app-shell" class="hidden">
-        <!-- Sidebar -->
         <aside class="sidebar">
             <div class="sidebar-header">
-                <svg width="70" height="24" viewBox="0 0 96 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg width="74" height="26" viewBox="0 0 96 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <rect width="96" height="32" rx="4" fill="#FFCC00"/>
                     <path d="M10 22L14 10H23C27 10 29 12 28 16C27 20 24 22 19 22H10ZM16.5 18.5H19.5C21.5 18.5 22.8 17.6 23.3 16C23.8 14.4 22.9 13.5 20.9 13.5H18L16.5 18.5Z" fill="#D40511"/>
                     <path d="M32 22L36 10H41L39.5 14.5H45.5L47 10H52L48 22H43L44.5 17.5H38.5L37 22H32Z" fill="#D40511"/>
                     <path d="M55 22L59 10H64L61.2 18.5H68.5L67.3 22H55Z" fill="#D40511"/>
+                    <path d="M72 13H86L85.3 15H71.3L72 13ZM70.5 17H84.5L83.8 19H69.8L70.5 17Z" fill="#D40511"/>
                 </svg>
                 <div>
-                    <div style="font-size: 14px; font-weight: 800; line-height: 1.1;">Control Center</div>
-                    <div style="font-size: 10px; color: #94A3B8;">Personal Autorizado</div>
+                    <div style="font-size: 14.5px; font-weight: 900; color: var(--dhl-yellow); line-height: 1.1;">Control Center</div>
+                    <div style="font-size: 10px; color: #A1A1AA;">Personal Autorizado DHL</div>
                 </div>
             </div>
 
             <nav class="sidebar-nav">
-                <div class="nav-section-label">Operación Global</div>
+                <div class="nav-section-label">Operación Logística</div>
 
                 <button type="button" class="nav-item active" id="nav-dashboard" onclick="navigate('dashboard')">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
                     Panel Operativo
                 </button>
 
+                <button type="button" class="nav-item" id="nav-warehouses" onclick="navigate('warehouses')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    Bodegas de Clientes
+                </button>
+
                 <button type="button" class="nav-item" id="nav-waybill" onclick="navigate('waybill')">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                     Buscador por Guía
                 </button>
 
                 <button type="button" class="nav-item" id="nav-users" onclick="navigate('users')">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                    Gestión de Usuarios
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    Clientes y Actividad
                 </button>
 
                 <button type="button" class="nav-item" id="nav-history" onclick="navigate('history')">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                     Historial y Auditoría
                 </button>
 
                 <div class="nav-section-label" style="margin-top: 8px;">Administración</div>
 
                 <button type="button" class="nav-item" id="nav-directory" onclick="navigate('directory')">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                     Directorio de Cuentas
                 </button>
             </nav>
 
             <div class="sidebar-footer">
-                <div class="sync-pill">
-                    <span class="sync-dot"></span>
-                    Nube Sincronizada en Vivo
-                </div>
-                <div style="margin-top: 8px; font-size: 11px; color: #64748B;">
-                    Acceso global multi-dispositivo
-                </div>
+                <div class="sync-pill"><span class="sync-dot"></span>Nube Sincronizada en Vivo</div>
+                <div style="margin-top: 6px; font-size: 11px; color: #A1A1AA;">Registro histórico inmutable</div>
             </div>
         </aside>
 
-        <!-- Contenido Derecho -->
         <div class="main-wrapper">
             <header class="topbar">
-                <div class="topbar-title" id="topbar-title">Panel Operativo</div>
+                <div class="topbar-title">
+                    <span id="topbar-title">Panel Operativo Global</span>
+                    <span class="badge" style="background: #18181B; color: #FFCC00;">TORRE DE CONTROL</span>
+                </div>
 
                 <div class="topbar-actions">
-                    <div class="quick-search-wrap">
-                        <input type="text" id="quick-waybill-input" class="form-control" style="width: 210px; padding: 7px 11px;" placeholder="Ir a guía (ej. DHL-...)" onkeyup="if(event.key==='Enter') quickJumpWaybill()">
-                        <button type="button" class="btn btn-outline btn-sm" onclick="quickJumpWaybill()">Buscar</button>
-                    </div>
+                    <input type="text" id="quick-waybill-input" class="form-control" style="width: 195px; padding: 6px 10px;" placeholder="Ir a guía (ej. DHL-...)" onkeyup="if(event.key==='Enter') quickJumpWaybill()">
+                    <button type="button" class="btn btn-dark btn-sm" onclick="quickJumpWaybill()">Buscar</button>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="openManualOrderModal()">+ Despachar Pedido de Cliente</button>
 
                     <div class="staff-pill">
                         <div class="staff-avatar" id="staff-avatar">AD</div>
                         <div style="line-height: 1.15;">
-                            <div id="staff-email-label" style="font-size: 12px; font-weight: 700;">admin@dhl.com</div>
+                            <div id="staff-email-label" style="font-size: 11.5px; font-weight: 800;">admin@dhl.com</div>
                             <div id="staff-role-label" style="font-size: 10px; color: var(--text-muted);">Administrador</div>
                         </div>
                     </div>
@@ -858,29 +724,59 @@
             <div class="main-scroll">
                 <div class="content-wrap">
 
+                    <!-- BANNER VISUAL INTERACTIVO FLOTA Y CONTROL DHL -->
+                    <div class="dhl-ops-banner">
+                        <div>
+                            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+                                <span class="badge badge-dhl">SUPERVISIÓN SUPPLY CHAIN &amp; EXPRESS</span>
+                                <span style="font-size: 11.5px; color: #D4D4D8;">Auditoría Permanente · Sin Eliminación de Registros</span>
+                            </div>
+                            <div style="font-size: 16.5px; font-weight: 900;">
+                                Gestión integral de inventarios de marcas, picking en bodega y órdenes DHL Express
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <svg class="anim-plane" width="90" height="48" viewBox="0 0 120 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M22 36L84 26L108 31C113 32 115 36 110 38L82 42L20 41L12 26L22 26L26 36Z" fill="#FFCC00" stroke="#FFFFFF" stroke-width="1.5"/>
+                                <path d="M50 31L38 12H50L68 29" fill="#D40511"/>
+                                <path d="M52 41L43 54H54L69 41" fill="#D40511"/>
+                                <text x="58" y="37" fill="#D40511" font-family="Arial Black, sans-serif" font-size="9" font-weight="900">DHL</text>
+                            </svg>
+                            <svg class="anim-truck" width="90" height="48" viewBox="0 0 120 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="10" y="16" width="66" height="32" rx="4" fill="#FFCC00"/>
+                                <path d="M76 23H96L108 35V48H76V23Z" fill="#FFCC00"/>
+                                <path d="M81 26H94L102 35H81V26Z" fill="#18181B"/>
+                                <rect x="10" y="39" width="98" height="5" fill="#D40511"/>
+                                <text x="23" y="33" fill="#D40511" font-family="Arial Black, sans-serif" font-size="13" font-weight="900">DHL</text>
+                                <circle cx="30" cy="50" r="8" fill="#111111"/>
+                                <circle cx="90" cy="50" r="8" fill="#111111"/>
+                            </svg>
+                        </div>
+                    </div>
+
                     <!-- =========================================================
                          VISTA 1: PANEL OPERATIVO (DASHBOARD)
                          ========================================================= -->
                     <section id="view-dashboard">
                         <div class="kpi-grid">
                             <div class="kpi-card">
-                                <div class="kpi-label">Clientes Registrados</div>
+                                <div class="kpi-label">Marcas / Clientes</div>
                                 <div class="kpi-val" id="kpi-clients">0</div>
+                            </div>
+                            <div class="kpi-card" style="border-top-color: var(--dhl-red);">
+                                <div class="kpi-label">Piezas en Bodegas DHL</div>
+                                <div class="kpi-val" id="kpi-warehouse-units">0</div>
                             </div>
                             <div class="kpi-card">
                                 <div class="kpi-label">Pedidos Totales</div>
                                 <div class="kpi-val" id="kpi-orders">0</div>
                             </div>
-                            <div class="kpi-card">
-                                <div class="kpi-label">Envíos Activos</div>
-                                <div class="kpi-val" id="kpi-transit">0</div>
-                            </div>
-                            <div class="kpi-card">
+                            <div class="kpi-card" style="border-top-color: var(--success);">
                                 <div class="kpi-label">Ingresos Totales (MXN)</div>
                                 <div class="kpi-val" id="kpi-revenue">$0</div>
                             </div>
                             <div class="kpi-card">
-                                <div class="kpi-label">Volumen Total</div>
+                                <div class="kpi-label">Volumen Despachado</div>
                                 <div class="kpi-val" id="kpi-weight">0 kg</div>
                             </div>
                         </div>
@@ -889,15 +785,15 @@
                             <div class="card">
                                 <div class="card-header">
                                     <div class="card-title">Pedidos Recientes en la Nube</div>
-                                    <button type="button" class="btn btn-primary btn-sm" onclick="openManualOrderModal()">+ Pedido Manual</button>
+                                    <button type="button" class="btn btn-primary btn-sm" onclick="openManualOrderModal()">+ Despachar Pedido de Cliente</button>
                                 </div>
                                 <div class="table-wrap">
                                     <table>
                                         <thead>
                                             <tr>
-                                                <th>Guía / Folio</th>
-                                                <th>Cliente</th>
-                                                <th>Ruta</th>
+                                                <th>Guía</th>
+                                                <th>Marca / Cliente</th>
+                                                <th>Mercancía / Ruta</th>
                                                 <th>Estatus</th>
                                                 <th style="text-align: right;">Acción</th>
                                             </tr>
@@ -910,7 +806,7 @@
                             <div class="card">
                                 <div class="card-header">
                                     <div class="card-title">Distribución por Estatus</div>
-                                    <span class="badge badge-gray" id="dash-status-total">0 envíos</span>
+                                    <span class="badge badge-dhl" id="dash-status-total">0 envíos</span>
                                 </div>
                                 <div id="dash-status-bars"></div>
                             </div>
@@ -918,12 +814,104 @@
                     </section>
 
                     <!-- =========================================================
-                         VISTA 2: BUSCADOR POR NÚMERO DE GUÍA + CONTROL DE ESTATUS
+                         VISTA 2: ADMINISTRACIÓN DE BODEGAS DE CLIENTES (INVENTARIOS)
+                         ========================================================= -->
+                    <section id="view-warehouses" class="hidden">
+                        <div class="grid-warehouse-admin">
+                            <!-- Ingresar Producto a Bodega de un Cliente -->
+                            <div class="card" style="border-top: 5px solid var(--dhl-red);">
+                                <div class="card-title" style="margin-bottom: 4px;">Ingresar Mercancía a Bodega de Cliente</div>
+                                <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px;">
+                                    Registra nuevos SKUs recibidos en almacén para cualquier marca registrada.
+                                </p>
+
+                                <form action="javascript:void(0);" onsubmit="event.preventDefault(); if(window.handleAdminAddInventory) window.handleAdminAddInventory(event);">
+                                    <div class="form-group">
+                                        <label class="form-label">Marca / Cliente Propietario</label>
+                                        <select id="adm-inv-client" class="form-control" required></select>
+                                    </div>
+                                    <div class="form-row-2">
+                                        <div class="form-group">
+                                            <label class="form-label">Código SKU</label>
+                                            <input type="text" id="adm-inv-sku" class="form-control" placeholder="Ej. NK-DUNK-02" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Categoría</label>
+                                            <select id="adm-inv-cat" class="form-control">
+                                                <option value="Tenis / Calzado">Tenis / Calzado</option>
+                                                <option value="Playeras / Tops">Playeras / Tops</option>
+                                                <option value="Pantalones / Pants">Pantalones / Pants</option>
+                                                <option value="Chamarras / Sudaderas">Chamarras / Sudaderas</option>
+                                                <option value="Gorras y Accesorios">Gorras y Accesorios</option>
+                                                <option value="Electrónica / Gadgets">Electrónica / Gadgets</option>
+                                                <option value="Caja Consolidada / Otro">Caja Consolidada / Otro</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Nombre del Producto</label>
+                                        <input type="text" id="adm-inv-name" class="form-control" placeholder="Ej. Tenis Dunk Low Retro" required>
+                                    </div>
+                                    <div class="form-row-3">
+                                        <div class="form-group">
+                                            <label class="form-label">Piezas</label>
+                                            <input type="number" id="adm-inv-qty" class="form-control" value="40" min="1" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Peso (kg/u)</label>
+                                            <input type="number" id="adm-inv-weight" class="form-control" value="1.1" min="0.1" step="0.1" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Precio ($)</label>
+                                            <input type="number" id="adm-inv-price" class="form-control" value="2299" min="1" step="0.01" required>
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn btn-yellow" style="width: 100%; padding: 11px;">
+                                        + Registrar en Bodega del Cliente
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- Tabla Global de Inventarios por Marca -->
+                            <div class="card">
+                                <div class="card-header">
+                                    <div>
+                                        <div class="card-title">Inventario Global en Bodegas DHL Supply Chain</div>
+                                        <div style="font-size: 12px; color: var(--text-muted);">Ajusta entradas/salidas físicas de almacén con trazabilidad en auditoría.</div>
+                                    </div>
+                                    <div style="display: flex; gap: 8px;">
+                                        <select id="adm-inv-filter-client" class="form-control" style="width: 210px;" onchange="renderAdminWarehouseTable()"></select>
+                                        <input type="text" id="adm-inv-search" class="form-control" style="width: 180px;" placeholder="Buscar SKU..." oninput="renderAdminWarehouseTable()">
+                                    </div>
+                                </div>
+
+                                <div class="table-wrap">
+                                    <table>
+                                        <thead>
+                                            <tr>
+                                                <th>Marca / Bodega</th>
+                                                <th>SKU</th>
+                                                <th>Producto</th>
+                                                <th>Stock Actual</th>
+                                                <th>Peso Unit.</th>
+                                                <th>Precio Unit.</th>
+                                                <th>Ajuste Stock</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="adm-warehouse-tbody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- =========================================================
+                         VISTA 3: BUSCADOR POR NÚMERO DE GUÍA + CONTROL DE ESTATUS
                          ========================================================= -->
                     <section id="view-waybill" class="hidden">
                         <div class="card" style="margin-bottom: 18px;">
                             <div style="display: flex; gap: 10px; margin-bottom: 12px;">
-                                <input type="text" id="waybill-search-input" class="form-control" placeholder="Buscar por número de guía, correo del cliente o destino..." oninput="renderWaybillSearchList()" onkeyup="if(event.key==='Enter') selectFirstWaybillMatch()">
+                                <input type="text" id="waybill-search-input" class="form-control" placeholder="Buscar por número de guía, marca, correo o destino..." oninput="renderWaybillSearchList()" onkeyup="if(event.key==='Enter') selectFirstWaybillMatch()">
                                 <button type="button" class="btn btn-primary" onclick="selectFirstWaybillMatch()">Localizar Guía</button>
                             </div>
                             <div id="waybill-quick-chips" style="display: flex; flex-wrap: wrap; gap: 8px;"></div>
@@ -934,11 +922,10 @@
                         </div>
 
                         <div id="waybill-detail-wrap" class="grid-2-equal hidden">
-                            <!-- Detalle e Historial de Trazabilidad -->
                             <div class="card">
                                 <div class="card-header">
                                     <div>
-                                        <div style="font-size: 11px; font-weight: 700; color: var(--text-muted);">NÚMERO DE GUÍA</div>
+                                        <div style="font-size: 11px; font-weight: 800; color: var(--dhl-red);">NÚMERO DE GUÍA</div>
                                         <div id="wb-folio" style="font-size: 22px; font-weight: 900;">-</div>
                                     </div>
                                     <div style="display: flex; gap: 8px; align-items: center;">
@@ -947,8 +934,8 @@
                                     </div>
                                 </div>
 
-                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; background: #F8FAFC; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; font-size: 12.5px; margin-bottom: 18px;">
-                                    <div><span style="color:var(--text-muted); display:block; font-size:11px;">Cliente</span><strong id="wb-client">-</strong></div>
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; background: #FFFBEB; border: 1.5px solid #FDE68A; border-radius: var(--radius-sm); padding: 14px; font-size: 12.5px; margin-bottom: 14px;">
+                                    <div><span style="color:var(--text-muted); display:block; font-size:11px;">Marca / Cliente</span><strong id="wb-client">-</strong></div>
                                     <div><span style="color:var(--text-muted); display:block; font-size:11px;">Correo</span><strong id="wb-email">-</strong></div>
                                     <div><span style="color:var(--text-muted); display:block; font-size:11px;">Fecha</span><strong id="wb-date">-</strong></div>
                                     <div><span style="color:var(--text-muted); display:block; font-size:11px;">Ruta</span><strong id="wb-route">-</strong></div>
@@ -956,15 +943,19 @@
                                     <div><span style="color:var(--text-muted); display:block; font-size:11px;">Total / Pago</span><strong id="wb-payment">-</strong></div>
                                 </div>
 
-                                <div style="font-size: 13px; font-weight: 700; margin-bottom: 10px;">Línea de Tiempo y Comentarios</div>
+                                <div style="background: #F4F4F5; border-radius: 8px; padding: 10px 12px; font-size: 12.5px; margin-bottom: 16px;">
+                                    <strong style="display:block; font-size:11px; color:var(--text-muted); margin-bottom:3px;">MANIFIESTO DE MERCANCÍA DESPACHADA:</strong>
+                                    <span id="wb-items">-</span>
+                                </div>
+
+                                <div style="font-size: 13px; font-weight: 800; margin-bottom: 10px;">Línea de Tiempo y Comentarios</div>
                                 <div id="wb-timeline"></div>
                             </div>
 
-                            <!-- Formulario de Actualización en Vivo -->
-                            <div class="card" style="border-top: 4px solid var(--dhl-yellow);">
+                            <div class="card" style="border-top: 5px solid var(--dhl-red);">
                                 <div class="card-title" style="margin-bottom: 6px;">Actualizar Estatus y Comentarios</div>
                                 <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 16px;">
-                                    Al guardar, el estatus y el comentario aparecerán automáticamente en el portal del cliente.
+                                    Al guardar, el estatus y comentario se reflejan en tiempo real en el portal del cliente.
                                 </p>
 
                                 <form action="javascript:void(0);" onsubmit="event.preventDefault(); if(window.saveWaybillStatusUpdate) window.saveWaybillStatusUpdate(event);">
@@ -978,7 +969,7 @@
                                     </div>
                                     <div class="form-group">
                                         <label class="form-label">Comentario para el Cliente (Visible en Rastreo)</label>
-                                        <textarea id="wb-new-note" class="form-control" placeholder="Ej. Paquete liberado de aduana sin contratiempos, en ruta de entrega final..."></textarea>
+                                        <textarea id="wb-new-note" class="form-control" placeholder="Ej. Picking completado en bodega, unidad DHL Express en ruta..."></textarea>
                                     </div>
                                     <button type="submit" class="btn btn-primary" style="width: 100%; padding: 11px;">
                                         Guardar y Sincronizar con el Cliente
@@ -989,26 +980,27 @@
                     </section>
 
                     <!-- =========================================================
-                         VISTA 3: GESTIÓN DE USUARIOS (CLIENTES) Y EXPEDIENTE
+                         VISTA 4: GESTIÓN DE CLIENTES, PRESENCIA EN VIVO Y EXPEDIENTE
                          ========================================================= -->
                     <section id="view-users" class="hidden">
                         <div class="grid-users">
                             <div class="card">
                                 <div class="card-header">
-                                    <div class="card-title">Clientes Registrados en la Nube</div>
+                                    <div class="card-title">Marcas / Clientes y Estado de Actividad</div>
                                     <div style="display: flex; gap: 8px;">
                                         <button type="button" class="btn btn-outline btn-sm" id="btn-toggle-pwds" onclick="toggleAllPasswords()">Mostrar Contraseñas</button>
                                         <button type="button" class="btn btn-primary btn-sm" onclick="openClientModal()">+ Nuevo Cliente</button>
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <input type="text" id="users-search" class="form-control" placeholder="Buscar cliente por nombre o correo..." oninput="renderUsersTable()">
+                                    <input type="text" id="users-search" class="form-control" placeholder="Buscar marca, cliente, RFC o correo..." oninput="renderUsersTable()">
                                 </div>
                                 <div class="table-wrap">
                                     <table>
                                         <thead>
                                             <tr>
-                                                <th>Cliente</th>
+                                                <th>Marca / Cliente</th>
+                                                <th>Estado en Vivo</th>
                                                 <th>Contraseña</th>
                                                 <th>Pedidos</th>
                                                 <th style="text-align: right;">Acciones</th>
@@ -1019,37 +1011,51 @@
                                 </div>
                             </div>
 
-                            <!-- Expediente del Cliente Seleccionado -->
+                            <!-- Expediente Completo del Cliente -->
                             <div class="card">
                                 <div id="dossier-empty" style="text-align: center; padding: 48px 20px; color: var(--text-muted);">
-                                    Selecciona un cliente de la tabla izquierda para ver su expediente, contraseña y administrar sus pedidos en vivo.
+                                    Selecciona una marca o cliente de la tabla izquierda para ver su expediente, actividad, inventario en bodega y pedidos.
                                 </div>
 
                                 <div id="dossier-content" class="hidden">
                                     <div class="card-header">
                                         <div>
-                                            <div id="dos-name" style="font-size: 18px; font-weight: 800;">-</div>
+                                            <div id="dos-name" style="font-size: 18px; font-weight: 900;">-</div>
                                             <div id="dos-email" style="font-size: 12.5px; color: var(--text-muted);">-</div>
+                                            <div id="dos-meta" style="font-size: 11.5px; color: var(--text-secondary); margin-top: 3px;">-</div>
                                         </div>
-                                        <span class="badge badge-gray">Pass: <code id="dos-pass" style="margin-left:4px;">-</code></span>
-                                    </div>
-
-                                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px;">
-                                        <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:8px; padding:12px;">
-                                            <div style="font-size:11px; color:var(--text-muted);">Pedidos</div>
-                                            <strong id="dos-orders-count" style="font-size:18px;">0</strong>
-                                        </div>
-                                        <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:8px; padding:12px;">
-                                            <div style="font-size:11px; color:var(--text-muted);">Peso Total</div>
-                                            <strong id="dos-weight" style="font-size:18px;">0 kg</strong>
-                                        </div>
-                                        <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:8px; padding:12px;">
-                                            <div style="font-size:11px; color:var(--text-muted);">Facturación</div>
-                                            <strong id="dos-spend" style="font-size:18px;">$0</strong>
+                                        <div style="text-align: right;">
+                                            <div id="dos-presence-badge" style="margin-bottom: 5px;"></div>
+                                            <span class="badge badge-gray">Pass: <code id="dos-pass" style="margin-left:4px;">-</code></span>
                                         </div>
                                     </div>
 
-                                    <div style="font-size: 13px; font-weight: 700; margin-bottom: 10px;">Pedidos del Cliente (Actualización Rápida)</div>
+                                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px;">
+                                        <div style="background:#FFFBEB; border:1px solid #FDE68A; border-radius:8px; padding:10px;">
+                                            <div style="font-size:10.5px; color:var(--text-muted);">Stock Bodega</div>
+                                            <strong id="dos-stock-count" style="font-size:16px;">0 pzas</strong>
+                                        </div>
+                                        <div style="background:#F4F4F5; border:1px solid var(--border); border-radius:8px; padding:10px;">
+                                            <div style="font-size:10.5px; color:var(--text-muted);">Pedidos</div>
+                                            <strong id="dos-orders-count" style="font-size:16px;">0</strong>
+                                        </div>
+                                        <div style="background:#F4F4F5; border:1px solid var(--border); border-radius:8px; padding:10px;">
+                                            <div style="font-size:10.5px; color:var(--text-muted);">Peso Total</div>
+                                            <strong id="dos-weight" style="font-size:16px;">0 kg</strong>
+                                        </div>
+                                        <div style="background:#F4F4F5; border:1px solid var(--border); border-radius:8px; padding:10px;">
+                                            <div style="font-size:10.5px; color:var(--text-muted);">Facturación</div>
+                                            <strong id="dos-spend" style="font-size:16px;">$0</strong>
+                                        </div>
+                                    </div>
+
+                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                                        <div style="font-size: 13px; font-weight: 800;">Inventario en Bodega de esta Marca</div>
+                                        <button type="button" class="btn btn-yellow btn-xs" onclick="openManualOrderModal(selectedClientEmail)">+ Despachar Pedido para Cliente</button>
+                                    </div>
+                                    <div id="dos-inventory-list" style="margin-bottom: 16px;"></div>
+
+                                    <div style="font-size: 13px; font-weight: 800; margin-bottom: 8px;">Pedidos del Cliente (Actualización Rápida)</div>
                                     <div id="dos-orders-list"></div>
                                 </div>
                             </div>
@@ -1057,40 +1063,36 @@
                     </section>
 
                     <!-- =========================================================
-                         VISTA 4: HISTORIAL MAESTRO DE PEDIDOS + AUDITORÍA
+                         VISTA 5: HISTORIAL MAESTRO DE PEDIDOS + AUDITORÍA INMUTABLE
                          ========================================================= -->
                     <section id="view-history" class="hidden">
                         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px;">
                             <div class="subtabs" style="margin-bottom: 0;">
                                 <button type="button" class="subtab active" id="htab-orders" onclick="switchHistoryTab('orders')">Historial Maestro de Pedidos</button>
-                                <button type="button" class="subtab" id="htab-audit" onclick="switchHistoryTab('audit')">Bitácora de Auditoría</button>
+                                <button type="button" class="subtab" id="htab-audit" onclick="switchHistoryTab('audit')">Bitácora de Auditoría Permanente</button>
                             </div>
                             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                                <button type="button" class="btn btn-outline btn-sm" onclick="exportDatabaseJSON()">Exportar BD JSON</button>
-                                <label class="btn btn-outline btn-sm" style="margin: 0;">
-                                    Importar JSON
-                                    <input type="file" accept=".json" style="display:none;" onchange="importDatabaseJSON(event)">
-                                </label>
-                                <button type="button" class="btn btn-primary btn-sm" onclick="openManualOrderModal()">+ Pedido Manual</button>
+                                <button type="button" class="btn btn-outline btn-sm" onclick="exportDatabaseJSON()">Exportar Respaldo JSON</button>
+                                <button type="button" class="btn btn-primary btn-sm" onclick="openManualOrderModal()">+ Despachar Pedido de Cliente</button>
                             </div>
                         </div>
 
-                        <!-- Subvista Pedidos -->
                         <div id="history-orders-panel" class="card">
                             <div class="card-header">
-                                <input type="text" id="hist-search" class="form-control" style="max-width: 320px;" placeholder="Filtrar por guía, cliente o ruta..." oninput="renderMasterHistory()">
+                                <input type="text" id="hist-search" class="form-control" style="max-width: 340px;" placeholder="Filtrar por guía, marca, producto o ruta..." oninput="renderMasterHistory()">
                                 <select id="hist-status-filter" class="form-control" style="max-width: 240px;" onchange="renderMasterHistory()"></select>
                             </div>
                             <div class="table-wrap">
                                 <table>
                                     <thead>
                                         <tr>
-                                            <th>Guía / Folio</th>
+                                            <th>Guía</th>
                                             <th>Fecha</th>
-                                            <th>Cliente</th>
+                                            <th>Marca / Cliente</th>
+                                            <th>Mercancía</th>
                                             <th>Ruta</th>
                                             <th>Peso</th>
-                                            <th>Total / Pago</th>
+                                            <th>Total</th>
                                             <th>Estatus</th>
                                             <th style="text-align: right;">Acciones</th>
                                         </tr>
@@ -1100,17 +1102,13 @@
                             </div>
                         </div>
 
-                        <!-- Subvista Auditoría -->
                         <div id="history-audit-panel" class="card hidden">
                             <div class="card-header">
                                 <div>
-                                    <div class="card-title">Bitácora de Auditoría en la Nube</div>
-                                    <div style="font-size: 12px; color: var(--text-muted);">Cada modificación realizada por el personal autorizado de DHL queda registrada en la nube.</div>
+                                    <div class="card-title">Bitácora de Auditoría Inmutable en la Nube</div>
+                                    <div style="font-size: 12px; color: var(--text-muted);">Todos los movimientos quedan resguardados permanentemente por normativa DHL (no se permite borrar registros).</div>
                                 </div>
-                                <div style="display: flex; gap: 8px; align-items: center;">
-                                    <span class="badge badge-gray" id="audit-count-badge">0 registros</span>
-                                    <button type="button" id="btn-clear-audit" class="btn btn-danger-outline btn-sm hidden" onclick="clearAuditLog()">Vaciar Bitácora</button>
-                                </div>
+                                <span class="badge badge-dhl" id="audit-count-badge">0 registros</span>
                             </div>
                             <div class="table-wrap">
                                 <table>
@@ -1119,8 +1117,7 @@
                                             <th>Fecha y Hora</th>
                                             <th>Trabajador DHL</th>
                                             <th>Guía / Objetivo</th>
-                                            <th>Cambio Realizado</th>
-                                            <th style="text-align: right;">Acción</th>
+                                            <th>Movimiento Registrado</th>
                                         </tr>
                                     </thead>
                                     <tbody id="audit-tbody"></tbody>
@@ -1130,20 +1127,19 @@
                     </section>
 
                     <!-- =========================================================
-                         VISTA 5: DIRECTORIO DE CUENTAS (STAFF DHL + CLIENTES)
+                         VISTA 6: DIRECTORIO DE CUENTAS (STAFF DHL + CLIENTES)
                          ========================================================= -->
                     <section id="view-directory" class="hidden">
                         <div class="subtabs">
                             <button type="button" class="subtab active" id="dtab-staff" onclick="switchDirTab('staff')">Personal Autorizado DHL</button>
-                            <button type="button" class="subtab" id="dtab-clients" onclick="switchDirTab('clients')">Directorio de Clientes</button>
+                            <button type="button" class="subtab" id="dtab-clients" onclick="switchDirTab('clients')">Directorio Completo de Clientes</button>
                         </div>
 
-                        <!-- Panel Staff DHL -->
                         <div id="dir-staff-panel" class="grid-dir-staff">
                             <div class="card">
                                 <div class="card-header">
                                     <div class="card-title">Cuentas de Personal Autorizado DHL</div>
-                                    <span class="badge badge-gray" id="staff-count-badge">1 cuenta</span>
+                                    <span class="badge badge-dhl" id="staff-count-badge">1 cuenta</span>
                                 </div>
                                 <div class="table-wrap">
                                     <table>
@@ -1151,9 +1147,9 @@
                                             <tr>
                                                 <th>Correo Corporativo</th>
                                                 <th>Contraseña</th>
-                                                <th>Rol</th>
-                                                <th>Alta</th>
-                                                <th style="text-align: right;">Acción</th>
+                                                <th>Rol Operativo</th>
+                                                <th>Fecha Alta</th>
+                                                <th>Estado</th>
                                             </tr>
                                         </thead>
                                         <tbody id="staff-dir-tbody"></tbody>
@@ -1161,15 +1157,15 @@
                                 </div>
                             </div>
 
-                            <div class="card">
-                                <div class="card-title" style="margin-bottom: 14px;">Registrar Personal Autorizado</div>
+                            <div class="card" style="border-top: 5px solid var(--dhl-red);">
+                                <div class="card-title" style="margin-bottom: 12px;">Registrar Personal Autorizado</div>
                                 <div id="staff-register-locked" class="alert alert-info hidden">
-                                    Solo la cuenta maestra <strong>admin.dhl.supplychain@gmail.com</strong> tiene permiso para registrar nuevas cuentas de personal autorizado.
+                                    Por política de control interno y seguridad de la información DHL, el alta de nuevo personal autorizado está reservada únicamente para la Dirección Maestra de Operaciones.
                                 </div>
                                 <form id="staff-register-form" action="javascript:void(0);" onsubmit="event.preventDefault(); if(window.handleAddStaff) window.handleAddStaff(event);">
                                     <div class="form-group">
                                         <label class="form-label">Correo Corporativo DHL</label>
-                                        <input type="email" id="new-staff-email" class="form-control" placeholder="nombre@dhl.com" required>
+                                        <input type="email" id="new-staff-email" class="form-control" placeholder="operador@dhl.com" required>
                                     </div>
                                     <div class="form-group">
                                         <label class="form-label">Contraseña</label>
@@ -1179,8 +1175,8 @@
                                         <label class="form-label">Rol Operativo</label>
                                         <select id="new-staff-role" class="form-control">
                                             <option value="Director de Operaciones">Director de Operaciones</option>
-                                            <option value="Operador Logístico">Operador Logístico</option>
-                                            <option value="Supervisor de Tráfico">Supervisor de Tráfico</option>
+                                            <option value="Operador de Bodega Supply Chain">Operador de Bodega Supply Chain</option>
+                                            <option value="Supervisor de Tráfico Express">Supervisor de Tráfico Express</option>
                                             <option value="Agente de Aduanas">Agente de Aduanas</option>
                                         </select>
                                     </div>
@@ -1189,18 +1185,19 @@
                             </div>
                         </div>
 
-                        <!-- Panel Clientes -->
                         <div id="dir-clients-panel" class="card hidden">
                             <div class="card-header">
-                                <div class="card-title">Directorio Completo de Clientes</div>
+                                <div class="card-title">Directorio Completo de Marcas y Clientes</div>
                                 <button type="button" class="btn btn-primary btn-sm" onclick="openClientModal()">+ Nuevo Cliente</button>
                             </div>
                             <div class="table-wrap">
                                 <table>
                                     <thead>
                                         <tr>
-                                            <th>Nombre / Empresa</th>
+                                            <th>Marca / Empresa</th>
+                                            <th>RFC / Bodega</th>
                                             <th>Correo</th>
+                                            <th>Estado en Vivo</th>
                                             <th>Contraseña</th>
                                             <th>Pedidos</th>
                                             <th style="text-align: right;">Acciones</th>
@@ -1218,29 +1215,56 @@
     </div>
 
     <!-- =========================================================================
-         MODALES: CLIENTE, PEDIDO MANUAL, MANIFIESTO Y CONFIRMACIÓN SEGURA
+         MODALES: CLIENTE, PEDIDO EN NOMBRE DEL CLIENTE (CON PICKING) Y MANIFIESTO
          ========================================================================= -->
-    <!-- Modal Cliente -->
     <div id="client-modal" class="modal-backdrop hidden">
-        <div class="modal-box" style="max-width: 440px;">
+        <div class="modal-box" style="max-width: 480px;">
             <div class="modal-header">
-                <strong id="client-modal-title">Registrar Nuevo Cliente</strong>
+                <strong id="client-modal-title">Registrar Nueva Marca / Cliente</strong>
                 <button type="button" class="modal-close" onclick="closeModal('client-modal')">✕</button>
             </div>
             <div class="modal-body">
                 <form action="javascript:void(0);" onsubmit="event.preventDefault(); if(window.saveClientForm) window.saveClientForm(event);">
                     <input type="hidden" id="cm-original-email">
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label class="form-label">Marca o Empresa</label>
+                            <input type="text" id="cm-brand" class="form-control" placeholder="Ej. Nike México" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">RFC / ID Fiscal</label>
+                            <input type="text" id="cm-rfc" class="form-control" placeholder="NME920101ABC" required>
+                        </div>
+                    </div>
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label class="form-label">Giro Comercial</label>
+                            <input type="text" id="cm-sector" class="form-control" value="Calzado y Ropa Deportiva" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Bodega DHL Asignada</label>
+                            <select id="cm-warehouse" class="form-control">
+                                <option value="CDMX — Hub Cuautitlán Izcalli">CDMX — Hub Cuautitlán</option>
+                                <option value="CDMX — Parque Tepotzotlán">CDMX — Parque Tepotzotlán</option>
+                                <option value="Monterrey — Apodaca Logistics">Monterrey — Apodaca Hub</option>
+                                <option value="Guadalajara — El Salto Park">Guadalajara — El Salto</option>
+                                <option value="Tijuana — Otay Crossborder">Tijuana — Otay Hub</option>
+                            </select>
+                        </div>
+                    </div>
                     <div class="form-group">
-                        <label class="form-label">Nombre Completo o Empresa</label>
+                        <label class="form-label">Nombre del Responsable</label>
                         <input type="text" id="cm-name" class="form-control" required>
                     </div>
-                    <div class="form-group">
-                        <label class="form-label">Correo Electrónico</label>
-                        <input type="email" id="cm-email" class="form-control" required>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Contraseña</label>
-                        <input type="text" id="cm-pass" class="form-control" minlength="4" required>
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label class="form-label">Correo Electrónico</label>
+                            <input type="email" id="cm-email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Contraseña</label>
+                            <input type="text" id="cm-pass" class="form-control" minlength="4" required>
+                        </div>
                     </div>
                     <div style="display: flex; justify-content: flex-end; gap: 10px;">
                         <button type="button" class="btn btn-outline" onclick="closeModal('client-modal')">Cancelar</button>
@@ -1251,60 +1275,69 @@
         </div>
     </div>
 
-    <!-- Modal Pedido Manual -->
+    <!-- Modal Despachar Pedido en Nombre del Cliente (con Picking de su Bodega) -->
     <div id="manual-order-modal" class="modal-backdrop hidden">
-        <div class="modal-box">
+        <div class="modal-box" style="max-width: 640px;">
             <div class="modal-header">
-                <strong>Registrar Pedido Operativo Manual</strong>
+                <strong>Despachar Pedido en Nombre del Cliente (Picking → Express)</strong>
                 <button type="button" class="modal-close" onclick="closeModal('manual-order-modal')">✕</button>
             </div>
             <div class="modal-body">
                 <form action="javascript:void(0);" onsubmit="event.preventDefault(); if(window.saveManualOrder) window.saveManualOrder(event);">
                     <div class="form-group">
-                        <label class="form-label">Cliente Asociado</label>
-                        <select id="mo-client" class="form-control" required></select>
+                        <label class="form-label">Seleccionar Marca / Cliente</label>
+                        <select id="mo-client" class="form-control" onchange="renderAdminOrderPicking()" required></select>
                     </div>
+
+                    <!-- Selección de Productos de la Bodega del Cliente -->
+                    <div style="background: #FAFAFA; border: 1.5px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 14px;">
+                        <div style="font-size: 12.5px; font-weight: 800; margin-bottom: 8px; color: #18181B;">
+                            Productos en Bodega del Cliente (Opcional — Descuenta stock automáticamente):
+                        </div>
+                        <div id="mo-picking-list" style="max-height: 180px; overflow-y: auto;"></div>
+                    </div>
+
                     <div class="form-row-2">
                         <div class="form-group">
-                            <label class="form-label">Origen</label>
-                            <input type="text" id="mo-origin" class="form-control" value="CDMX" required>
+                            <label class="form-label">Bodega / Hub Origen</label>
+                            <input type="text" id="mo-origin" class="form-control" value="CDMX — Hub Cuautitlán" required>
                         </div>
                         <div class="form-group">
-                            <label class="form-label">Destino</label>
-                            <input type="text" id="mo-dest" class="form-control" value="Monterrey" required>
+                            <label class="form-label">Destino de Entrega</label>
+                            <input type="text" id="mo-dest" class="form-control" value="Nacional" required>
                         </div>
                     </div>
-                    <div class="form-row-2">
+                    <div class="form-row-3">
                         <div class="form-group">
-                            <label class="form-label">Piezas</label>
+                            <label class="form-label">Piezas Totales</label>
                             <input type="number" id="mo-pieces" class="form-control" value="1" min="1" required>
                         </div>
                         <div class="form-group">
                             <label class="form-label">Peso Total (kg)</label>
-                            <input type="number" id="mo-weight" class="form-control" value="25" min="1" max="3000" required>
+                            <input type="number" id="mo-weight" class="form-control" value="10" min="1" max="3000" step="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Total MXN ($)</label>
+                            <input type="number" id="mo-total" class="form-control" value="1450" min="1" step="0.01" required>
                         </div>
                     </div>
                     <div class="form-row-2">
                         <div class="form-group">
-                            <label class="form-label">Total MXN ($)</label>
-                            <input type="number" id="mo-total" class="form-control" value="2500" min="1" step="0.01" required>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Servicio</label>
+                            <label class="form-label">Modalidad DHL</label>
                             <select id="mo-service" class="form-control">
                                 <option value="DHL Express">DHL Express</option>
                                 <option value="Económico Terrestre">Económico Terrestre</option>
                                 <option value="Carga Pesada Industrial">Carga Pesada Industrial</option>
                             </select>
                         </div>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Estatus Inicial</label>
-                        <select id="mo-status" class="form-control"></select>
+                        <div class="form-group">
+                            <label class="form-label">Estatus Inicial</label>
+                            <select id="mo-status" class="form-control"></select>
+                        </div>
                     </div>
                     <div style="display: flex; justify-content: flex-end; gap: 10px;">
                         <button type="button" class="btn btn-outline" onclick="closeModal('manual-order-modal')">Cancelar</button>
-                        <button type="submit" class="btn btn-primary">Crear Pedido</button>
+                        <button type="submit" class="btn btn-primary">Generar Guía y Despachar</button>
                     </div>
                 </form>
             </div>
@@ -1319,23 +1352,29 @@
                 <button type="button" class="modal-close" onclick="closeModal('manifest-modal')">✕</button>
             </div>
             <div class="modal-body">
-                <div id="printable-manifest" style="border: 1.5px solid #0F172A; border-radius: 10px; overflow: hidden;">
+                <div id="printable-manifest" style="border: 2px solid #18181B; border-radius: 10px; overflow: hidden;">
                     <div style="background: var(--dhl-yellow); padding: 14px 18px; border-bottom: 4px solid var(--dhl-red); display: flex; justify-content: space-between; align-items: center;">
                         <div>
-                            <div style="font-size: 15px; font-weight: 900; color: #0F172A;">DHL SMARTCHAIN — MANIFIESTO DE CARGA</div>
-                            <div style="font-size: 11px; font-weight: 700; color: #0F172A;">Documento de Control Interno</div>
+                            <div style="font-size: 15px; font-weight: 900; color: #18181B;">DHL SMARTCHAIN — MANIFIESTO DE CARGA</div>
+                            <div style="font-size: 11px; font-weight: 800; color: #D40511;">Supply Chain Picking → DHL Express</div>
                         </div>
                         <strong id="man-folio" style="font-size: 16px;">-</strong>
                     </div>
-                    <div style="padding: 18px; font-size: 13px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-                        <div><span style="font-size:11px; color:var(--text-muted); display:block;">Fecha</span><strong id="man-date">-</strong></div>
-                        <div><span style="font-size:11px; color:var(--text-muted); display:block;">Estatus Actual</span><strong id="man-status">-</strong></div>
-                        <div><span style="font-size:11px; color:var(--text-muted); display:block;">Cliente</span><strong id="man-client">-</strong></div>
-                        <div><span style="font-size:11px; color:var(--text-muted); display:block;">Correo</span><strong id="man-email">-</strong></div>
-                        <div><span style="font-size:11px; color:var(--text-muted); display:block;">Ruta</span><strong id="man-route">-</strong></div>
-                        <div><span style="font-size:11px; color:var(--text-muted); display:block;">Peso / Servicio</span><strong id="man-weight">-</strong></div>
-                        <div><span style="font-size:11px; color:var(--text-muted); display:block;">Importe Total</span><strong id="man-total" style="color:var(--dhl-red);">-</strong></div>
-                        <div><span style="font-size:11px; color:var(--text-muted); display:block;">Método de Pago</span><strong id="man-pay">-</strong></div>
+                    <div style="padding: 18px; font-size: 13px;">
+                        <div style="background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 8px; padding: 10px; margin-bottom: 12px;">
+                            <div style="font-size: 11px; font-weight: 800; color: #92400E;">MERCANCÍA DESPACHADA:</div>
+                            <div id="man-items" style="font-weight: 700;">-</div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                            <div><span style="font-size:11px; color:var(--text-muted); display:block;">Fecha</span><strong id="man-date">-</strong></div>
+                            <div><span style="font-size:11px; color:var(--text-muted); display:block;">Estatus Actual</span><strong id="man-status">-</strong></div>
+                            <div><span style="font-size:11px; color:var(--text-muted); display:block;">Marca / Cliente</span><strong id="man-client">-</strong></div>
+                            <div><span style="font-size:11px; color:var(--text-muted); display:block;">Correo</span><strong id="man-email">-</strong></div>
+                            <div><span style="font-size:11px; color:var(--text-muted); display:block;">Ruta</span><strong id="man-route">-</strong></div>
+                            <div><span style="font-size:11px; color:var(--text-muted); display:block;">Peso / Servicio</span><strong id="man-weight">-</strong></div>
+                            <div><span style="font-size:11px; color:var(--text-muted); display:block;">Importe Total</span><strong id="man-total" style="color:var(--dhl-red);">-</strong></div>
+                            <div><span style="font-size:11px; color:var(--text-muted); display:block;">Método de Pago</span><strong id="man-pay">-</strong></div>
+                        </div>
                     </div>
                 </div>
                 <div class="no-print" style="margin-top: 16px; display: flex; justify-content: flex-end; gap: 10px;">
@@ -1346,36 +1385,16 @@
         </div>
     </div>
 
-    <!-- Modal de Confirmación Seguro -->
-    <div id="confirm-modal" class="modal-backdrop hidden">
-        <div class="modal-box" style="max-width: 420px;">
-            <div class="modal-header">
-                <strong id="confirm-title">Confirmar Eliminación</strong>
-                <button type="button" class="modal-close" onclick="closeModal('confirm-modal')">✕</button>
-            </div>
-            <div class="modal-body">
-                <p id="confirm-message" style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 18px;"></p>
-                <div style="display: flex; justify-content: flex-end; gap: 10px;">
-                    <button type="button" class="btn btn-outline" onclick="closeModal('confirm-modal')">Cancelar</button>
-                    <button type="button" class="btn btn-primary" onclick="confirmModalProceed()">Sí, Eliminar</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <div id="toast" class="hidden"></div>
 
     <!-- =========================================================================
-         JAVASCRIPT MODULAR — BASE DE DATOS EN LA NUBE COMPARTIDA EN TIEMPO REAL
+         JAVASCRIPT MODULAR — TORRE DE CONTROL DHL EN TIEMPO REAL
          ========================================================================= -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, getDoc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        /* -------------------------------------------------------------------------
-           1. CONFIGURACIÓN DE NUBE, CUENTA MAESTRA Y CONSTANTES
-           ------------------------------------------------------------------------- */
         const MASTER_ADMIN_EMAIL = 'admin.dhl.supplychain@gmail.com';
         const MASTER_ADMIN_PASS = 'admindhl1234#';
 
@@ -1409,6 +1428,7 @@
 
         let staffDB = [];
         let clientsDB = [];
+        let inventoryDB = [];
         let ordersDB = [];
         let auditDB = [];
 
@@ -1416,7 +1436,8 @@
         let activeWaybillFolio = null;
         let selectedClientEmail = null;
         let showPasswords = false;
-        let pendingConfirmAction = null;
+        let adminPickedItems = {};
+        let presenceClockTimer = null;
 
         function normalizeEmail(email) {
             return String(email || '').trim().toLowerCase();
@@ -1454,6 +1475,44 @@
             return `$${Number(val || 0).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
         }
 
+        /* -------------------------------------------------------------------------
+           CÁLCULO DE ACTIVIDAD EN VIVO SIN LÍMITE DE FECHA NI HORA
+           ------------------------------------------------------------------------- */
+        function getClientPresenceInfo(client) {
+            const lastTs = Number(client.lastActiveTs || 0);
+            if (!lastTs) {
+                return { online: false, label: 'Sin conexión registrada', detail: 'Nunca ha iniciado sesión' };
+            }
+            const diffMs = Math.max(0, Date.now() - lastTs);
+            const isOnlineNow = client.isOnline && diffMs < 75000;
+
+            if (isOnlineNow) {
+                return { online: true, label: 'Activo ahora', detail: 'En línea en Portal de Clientes' };
+            }
+
+            const sec = Math.floor(diffMs / 1000);
+            const min = Math.floor(sec / 60);
+            const hrs = Math.floor(min / 60);
+            const days = Math.floor(hrs / 24);
+            const months = Math.floor(days / 30);
+            const years = Math.floor(days / 365);
+
+            let ago = '';
+            if (sec < 60) ago = `hace ${sec} seg`;
+            else if (min < 60) ago = `hace ${min} min`;
+            else if (hrs < 24) ago = `hace ${hrs} hr${hrs === 1 ? '' : 's'} ${min % 60} min`;
+            else if (days < 30) ago = `hace ${days} día${days === 1 ? '' : 's'} (${hrs % 24} hrs)`;
+            else if (months < 12) ago = `hace ${months} mes${months === 1 ? '' : 'es'} y ${days % 30} días`;
+            else ago = `hace ${years} año${years === 1 ? '' : 's'} y ${months % 12} meses`;
+
+            const exactDate = new Date(lastTs).toLocaleString('es-MX');
+            return {
+                online: false,
+                label: `Inactivo · ${ago}`,
+                detail: `Última conexión: ${exactDate}`
+            };
+        }
+
         function getStatusBadgeClass(status) {
             switch (status) {
                 case 'Entregado': return 'badge-green';
@@ -1475,7 +1534,7 @@
         }
 
         /* -------------------------------------------------------------------------
-           2. INICIALIZACIÓN DE FIREBASE, CUENTA MAESTRA Y SINCRONIZACIÓN EN VIVO
+           2. CONEXIÓN EN TIEMPO REAL A FIREBASE (5 COLECCIONES COMPARTIDAS)
            ------------------------------------------------------------------------- */
         async function ensureMasterAccount() {
             const masterRef = publicDocRef('dhl_staff', emailToDocId(MASTER_ADMIN_EMAIL));
@@ -1505,42 +1564,49 @@
 
                 await ensureMasterAccount();
 
-                // Listeners en tiempo real sobre las 4 colecciones compartidas
                 onSnapshot(publicCollectionRef('dhl_staff'), (snap) => {
-                    staffDB = snap.docs.map(d => ({
-                        id: d.id,
-                        ...d.data(),
-                        email: normalizeEmail(d.data().email)
-                    }));
+                    staffDB = snap.docs.map(d => ({ id: d.id, ...d.data(), email: normalizeEmail(d.data().email) }));
                     if (currentStaff) renderStaffDirectory();
-                }, (err) => console.error('Error staff:', err));
+                });
 
                 onSnapshot(publicCollectionRef('dhl_clients'), (snap) => {
                     clientsDB = snap.docs.map(d => ({
                         id: d.id,
                         name: d.data().name || 'Cliente DHL',
+                        brandName: d.data().brandName || d.data().name || 'Marca Corporativa',
+                        rfc: d.data().rfc || 'XAXX010101000',
+                        sector: d.data().sector || 'Retail y Comercio',
+                        warehouse: d.data().warehouse || 'CDMX — Hub Cuautitlán',
                         email: normalizeEmail(d.data().email),
                         password: d.data().password || '',
-                        createdAt: d.data().createdAt || ''
+                        createdAt: d.data().createdAt || '',
+                        lastActiveTs: d.data().lastActiveTs || 0,
+                        isOnline: !!d.data().isOnline
                     }));
                     if (currentStaff) renderAllViews();
-                }, (err) => console.error('Error clients:', err));
+                });
+
+                onSnapshot(publicCollectionRef('dhl_inventory'), (snap) => {
+                    inventoryDB = snap.docs
+                        .map(d => ({ id: d.id, ...d.data() }))
+                        .sort((a, b) => (b.createdTs || 0) - (a.createdTs || 0));
+                    if (currentStaff) renderAllViews();
+                });
 
                 onSnapshot(publicCollectionRef('dhl_orders'), (snap) => {
                     ordersDB = snap.docs
                         .map(d => ({ ...d.data(), folio: d.data().folio || d.id }))
                         .sort((a, b) => (b.createdTs || 0) - (a.createdTs || 0));
                     if (currentStaff) renderAllViews();
-                }, (err) => console.error('Error orders:', err));
+                });
 
                 onSnapshot(publicCollectionRef('dhl_audit'), (snap) => {
                     auditDB = snap.docs
                         .map(d => ({ id: d.id, ...d.data() }))
                         .sort((a, b) => (b.ts || 0) - (a.ts || 0));
                     if (currentStaff) renderAuditLog();
-                }, (err) => console.error('Error audit:', err));
+                });
 
-                // Restaurar sesión persistente al recargar
                 const sessSnap = await getDoc(staffSessionDocRef());
                 if (sessSnap.exists()) {
                     const savedEmail = normalizeEmail(sessSnap.data().email);
@@ -1554,7 +1620,7 @@
                 }
             } catch (err) {
                 console.error('Error conectando a la nube:', err);
-                showToast('Error al conectar con Firebase. Revisa tu conexión.');
+                showToast('Error al conectar con Firebase.');
             }
         }
 
@@ -1579,7 +1645,7 @@
         }
 
         /* -------------------------------------------------------------------------
-           3. ACCESO DEL PERSONAL AUTORIZADO
+           3. LOGIN Y SESIÓN DEL PERSONAL AUTORIZADO
            ------------------------------------------------------------------------- */
         async function handleStaffLogin(e) {
             if (e) e.preventDefault();
@@ -1616,9 +1682,7 @@
             if (persistSession && cloudReady && firebaseUser) {
                 try {
                     await setDoc(staffSessionDocRef(), { email: currentStaff.email, updatedAt: new Date().toISOString() });
-                } catch (err) {
-                    console.error('Error guardando sesión staff:', err);
-                }
+                } catch (_) {}
             }
 
             document.getElementById('auth-screen').classList.add('hidden');
@@ -1628,16 +1692,23 @@
             document.getElementById('staff-role-label').textContent = isMasterAdmin() ? 'Administrador Maestro' : (currentStaff.role || 'Personal DHL');
             document.getElementById('staff-avatar').textContent = currentStaff.email.slice(0, 2).toUpperCase();
 
-            // Permisos exclusivos de la cuenta maestra
+            // Solo el administrador maestro puede registrar nuevas cuentas de personal autorizado
             document.getElementById('staff-register-form').classList.toggle('hidden', !isMasterAdmin());
             document.getElementById('staff-register-locked').classList.toggle('hidden', isMasterAdmin());
-            document.getElementById('btn-clear-audit').classList.toggle('hidden', !isMasterAdmin());
+
+            clearInterval(presenceClockTimer);
+            presenceClockTimer = setInterval(() => {
+                renderUsersTable();
+                renderClientDirectory();
+                if (selectedClientEmail) renderClientDossier(selectedClientEmail);
+            }, 15000);
 
             renderAllViews();
             navigate('dashboard');
         }
 
         async function handleStaffLogout() {
+            clearInterval(presenceClockTimer);
             if (cloudReady && firebaseUser) {
                 try { await deleteDoc(staffSessionDocRef()); } catch (_) {}
             }
@@ -1651,13 +1722,14 @@
            4. NAVEGACIÓN Y RENDERIZADO GLOBAL
            ------------------------------------------------------------------------- */
         function navigate(view) {
-            const views = ['dashboard', 'waybill', 'users', 'history', 'directory'];
+            const views = ['dashboard', 'warehouses', 'waybill', 'users', 'history', 'directory'];
             const titles = {
                 dashboard: 'Panel Operativo Global',
+                warehouses: 'Bodegas Supply Chain de Clientes',
                 waybill: 'Buscador por Guía y Control de Estatus',
-                users: 'Gestión de Usuarios y Expedientes',
-                history: 'Historial Maestro y Bitácora de Auditoría',
-                directory: 'Directorio de Cuentas Corporativas y Clientes'
+                users: 'Clientes, Actividad en Vivo y Expedientes',
+                history: 'Historial Maestro y Auditoría Inmutable',
+                directory: 'Directorio de Cuentas Corporativas'
             };
 
             views.forEach(v => {
@@ -1670,6 +1742,8 @@
 
         function renderAllViews() {
             renderDashboard();
+            renderWarehouseSelectors();
+            renderAdminWarehouseTable();
             renderWaybillSearchList();
             if (activeWaybillFolio) renderWaybillDetail(activeWaybillFolio);
             renderUsersTable();
@@ -1684,13 +1758,13 @@
            5. DASHBOARD OPERATIVO
            ------------------------------------------------------------------------- */
         function renderDashboard() {
-            const activeCount = ordersDB.filter(o => o.status !== 'Entregado' && o.status !== 'Cancelado').length;
+            const totalUnits = inventoryDB.reduce((s, i) => s + Number(i.stock || 0), 0);
             const totalRevenue = ordersDB.reduce((s, o) => s + Number(o.totalMXN || 0), 0);
             const totalWeight = ordersDB.reduce((s, o) => s + Number(o.totalWeight || 0), 0);
 
             document.getElementById('kpi-clients').textContent = clientsDB.length;
+            document.getElementById('kpi-warehouse-units').textContent = `${totalUnits.toLocaleString('es-MX')} pzas`;
             document.getElementById('kpi-orders').textContent = ordersDB.length;
-            document.getElementById('kpi-transit').textContent = activeCount;
             document.getElementById('kpi-revenue').textContent = `$${totalRevenue.toLocaleString('es-MX', { maximumFractionDigits: 0 })}`;
             document.getElementById('kpi-weight').textContent = `${totalWeight.toLocaleString('es-MX')} kg`;
 
@@ -1701,8 +1775,8 @@
                 tbody.innerHTML = ordersDB.slice(0, 8).map(o => `
                     <tr>
                         <td><strong>${escapeHtml(o.folio)}</strong></td>
-                        <td>${escapeHtml(o.clientEmail || '-')}</td>
-                        <td>${escapeHtml(o.origin)} → ${escapeHtml(o.dest)}</td>
+                        <td><strong>${escapeHtml(o.clientName || o.clientEmail)}</strong><br><span style="font-size:11px; color:var(--text-muted);">${escapeHtml(o.clientEmail || '')}</span></td>
+                        <td>${escapeHtml(o.itemsSummary || `${o.origin} → ${o.dest}`)}</td>
                         <td><span class="badge ${getStatusBadgeClass(o.status)}">${escapeHtml(o.status)}</span></td>
                         <td style="text-align:right;">
                             <button type="button" class="btn btn-outline btn-xs" onclick="openWaybill('${escapeHtml(o.folio)}')">Gestionar</button>
@@ -1733,7 +1807,110 @@
         }
 
         /* -------------------------------------------------------------------------
-           6. BUSCADOR POR GUÍA Y ACTUALIZACIÓN DE ESTATUS EN VIVO
+           6. ADMINISTRACIÓN DE BODEGAS DE CLIENTES (INVENTARIOS)
+           ------------------------------------------------------------------------- */
+        function renderWarehouseSelectors() {
+            const clientSel = document.getElementById('adm-inv-client');
+            const filterSel = document.getElementById('adm-inv-filter-client');
+            if (!clientSel || !filterSel) return;
+
+            const prevClient = clientSel.value;
+            const prevFilter = filterSel.value;
+
+            clientSel.innerHTML = clientsDB.map(c =>
+                `<option value="${escapeHtml(c.email)}">${escapeHtml(c.brandName || c.name)} (${escapeHtml(c.email)})</option>`
+            ).join('');
+            if (prevClient && clientsDB.some(c => c.email === prevClient)) clientSel.value = prevClient;
+
+            filterSel.innerHTML = `<option value="">Todas las marcas en bodega</option>` + clientsDB.map(c =>
+                `<option value="${escapeHtml(c.email)}">${escapeHtml(c.brandName || c.name)}</option>`
+            ).join('');
+            if (prevFilter) filterSel.value = prevFilter;
+        }
+
+        async function handleAdminAddInventory(e) {
+            if (e) e.preventDefault();
+            if (!cloudReady) return;
+            const ownerEmail = normalizeEmail(document.getElementById('adm-inv-client').value);
+            const client = clientsDB.find(c => c.email === ownerEmail);
+            if (!client) return showToast('Selecciona un cliente válido.');
+
+            const sku = document.getElementById('adm-inv-sku').value.trim().toUpperCase();
+            const category = document.getElementById('adm-inv-cat').value;
+            const name = document.getElementById('adm-inv-name').value.trim();
+            const qty = parseInt(document.getElementById('adm-inv-qty').value, 10) || 1;
+            const unitWeight = parseFloat(document.getElementById('adm-inv-weight').value) || 0.5;
+            const unitPrice = parseFloat(document.getElementById('adm-inv-price').value) || 100;
+
+            const itemId = `${emailToDocId(ownerEmail)}_${sku.replace(/[^A-Z0-9]/g, '_')}`;
+            const existing = inventoryDB.find(i => i.id === itemId);
+
+            await setDoc(publicDocRef('dhl_inventory', itemId), {
+                id: itemId,
+                ownerEmail,
+                brandName: client.brandName || client.name,
+                warehouse: client.warehouse || 'CDMX — Hub Cuautitlán',
+                sku,
+                category,
+                name,
+                stock: existing ? Number(existing.stock) + qty : qty,
+                unitWeight,
+                unitPrice,
+                createdTs: Date.now()
+            });
+
+            await logAudit(sku, `Ingreso de ${qty} pzas (${name}) a bodega de ${client.brandName || ownerEmail}`);
+            document.getElementById('adm-inv-sku').value = '';
+            document.getElementById('adm-inv-name').value = '';
+            showToast(`Mercancía ${sku} agregada a la bodega de ${client.brandName || client.name}.`);
+        }
+
+        async function adminAdjustStock(itemId, delta) {
+            const item = inventoryDB.find(i => i.id === itemId);
+            if (!item || !cloudReady) return;
+            const nextStock = Math.max(0, Number(item.stock) + delta);
+            await setDoc(publicDocRef('dhl_inventory', itemId), { ...item, stock: nextStock });
+            await logAudit(item.sku, `Ajuste físico de stock (${delta > 0 ? '+' + delta : delta}) → Nuevo stock: ${nextStock} pzas`);
+        }
+
+        function renderAdminWarehouseTable() {
+            const tbody = document.getElementById('adm-warehouse-tbody');
+            if (!tbody) return;
+            const filterOwner = normalizeEmail(document.getElementById('adm-inv-filter-client')?.value || '');
+            const q = (document.getElementById('adm-inv-search')?.value || '').trim().toLowerCase();
+
+            const list = inventoryDB.filter(i => {
+                const matchOwner = !filterOwner || normalizeEmail(i.ownerEmail) === filterOwner;
+                const matchText = !q || (i.sku || '').toLowerCase().includes(q) || (i.name || '').toLowerCase().includes(q);
+                return matchOwner && matchText;
+            });
+
+            if (!list.length) {
+                tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:32px; color:var(--text-muted);">No hay mercancía registrada con ese filtro.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = list.map(i => `
+                <tr>
+                    <td><strong>${escapeHtml(i.brandName || i.ownerEmail)}</strong><br><span style="font-size:11px; color:var(--text-muted);">${escapeHtml(i.warehouse || 'Bodega DHL')}</span></td>
+                    <td><span class="badge badge-dhl">${escapeHtml(i.sku)}</span></td>
+                    <td><strong>${escapeHtml(i.name)}</strong><br><span style="font-size:11px; color:var(--text-muted);">${escapeHtml(i.category)}</span></td>
+                    <td><strong>${i.stock} pzas</strong></td>
+                    <td>${i.unitWeight} kg</td>
+                    <td>${formatMXN(i.unitPrice)}</td>
+                    <td>
+                        <div style="display:flex; gap:5px;">
+                            <button type="button" class="btn btn-outline btn-xs" onclick="adminAdjustStock('${escapeHtml(i.id)}', -1)">-1</button>
+                            <button type="button" class="btn btn-outline btn-xs" onclick="adminAdjustStock('${escapeHtml(i.id)}', 1)">+1</button>
+                            <button type="button" class="btn btn-yellow btn-xs" onclick="adminAdjustStock('${escapeHtml(i.id)}', 10)">+10</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        /* -------------------------------------------------------------------------
+           7. BUSCADOR POR GUÍA Y ACTUALIZACIÓN DE ESTATUS EN VIVO
            ------------------------------------------------------------------------- */
         function quickJumpWaybill() {
             const q = document.getElementById('quick-waybill-input').value.trim();
@@ -1754,6 +1931,7 @@
             if (!q) return ordersDB;
             return ordersDB.filter(o =>
                 (o.folio || '').toLowerCase().includes(q) ||
+                (o.clientName || '').toLowerCase().includes(q) ||
                 (o.clientEmail || '').toLowerCase().includes(q) ||
                 (o.dest || '').toLowerCase().includes(q)
             );
@@ -1761,8 +1939,7 @@
 
         function renderWaybillSearchList() {
             const matches = getFilteredWaybills();
-            const chips = document.getElementById('waybill-quick-chips');
-            chips.innerHTML = matches.slice(0, 12).map(o => `
+            document.getElementById('waybill-quick-chips').innerHTML = matches.slice(0, 12).map(o => `
                 <button type="button" class="btn ${o.folio === activeWaybillFolio ? 'btn-yellow' : 'btn-outline'} btn-xs" onclick="selectWaybillChip('${escapeHtml(o.folio)}')">
                     ${escapeHtml(o.folio)} · ${escapeHtml(o.status)}
                 </button>
@@ -1815,6 +1992,7 @@
             document.getElementById('wb-route').textContent = `${order.origin} → ${order.dest}`;
             document.getElementById('wb-weight').textContent = `${order.totalWeight || 0} kg (${order.pieces || 1} pzas)`;
             document.getElementById('wb-payment').textContent = `${order.totalFormatted || formatMXN(order.totalMXN)} · ${order.paymentMethod || '-'}`;
+            document.getElementById('wb-items').textContent = order.itemsSummary || `${order.pieces || 1} pieza(s)`;
 
             document.getElementById('wb-new-status').value = order.status;
 
@@ -1839,25 +2017,23 @@
             const now = new Date();
             const dateStr = now.toLocaleDateString('es-MX') + ' ' + now.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
 
-            const updatedOrder = {
+            await setDoc(publicDocRef('dhl_orders', order.folio), {
                 ...order,
                 status: newStatus,
                 timeline: [
                     ...(order.timeline || []),
                     { date: dateStr, status: newStatus, location: newLoc, note: newNote, by: currentStaff.email }
                 ]
-            };
-
-            await setDoc(publicDocRef('dhl_orders', order.folio), updatedOrder);
+            });
             await logAudit(order.folio, `Estatus actualizado a "${newStatus}" (${newLoc})${newNote ? ' — Nota: ' + newNote : ''}`);
 
             document.getElementById('wb-new-location').value = '';
             document.getElementById('wb-new-note').value = '';
-            showToast(`Guía ${order.folio} actualizada a "${newStatus}" y sincronizada con el cliente.`);
+            showToast(`Guía ${order.folio} actualizada a "${newStatus}" en tiempo real.`);
         }
 
         /* -------------------------------------------------------------------------
-           7. GESTIÓN DE USUARIOS (CLIENTES) Y EXPEDIENTE
+           8. GESTIÓN DE CLIENTES, PRESENCIA EN VIVO Y EXPEDIENTE (SIN BORRADO)
            ------------------------------------------------------------------------- */
         function toggleAllPasswords() {
             showPasswords = !showPasswords;
@@ -1867,29 +2043,41 @@
         }
 
         function renderUsersTable() {
-            const q = (document.getElementById('users-search').value || '').trim().toLowerCase();
-            const list = clientsDB.filter(c => !q || c.name.toLowerCase().includes(q) || c.email.includes(q));
+            const q = (document.getElementById('users-search')?.value || '').trim().toLowerCase();
+            const list = clientsDB.filter(c =>
+                !q ||
+                (c.brandName || '').toLowerCase().includes(q) ||
+                c.name.toLowerCase().includes(q) ||
+                (c.rfc || '').toLowerCase().includes(q) ||
+                c.email.includes(q)
+            );
             const tbody = document.getElementById('users-tbody');
+            if (!tbody) return;
 
             if (!list.length) {
-                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:26px; color:var(--text-muted);">No hay clientes registrados.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:26px; color:var(--text-muted);">No hay clientes registrados.</td></tr>`;
                 return;
             }
 
             tbody.innerHTML = list.map(c => {
                 const count = ordersDB.filter(o => normalizeEmail(o.clientEmail) === c.email).length;
-                const isProtected = c.email === MASTER_ADMIN_EMAIL && !isMasterAdmin();
+                const pres = getClientPresenceInfo(c);
                 return `
                     <tr class="user-row-selectable ${selectedClientEmail === c.email ? 'selected-row' : ''}" onclick="selectClient('${escapeHtml(c.email)}')">
                         <td>
-                            <strong>${escapeHtml(c.name)}</strong><br>
-                            <span style="font-size:11.5px; color:var(--text-muted);">${escapeHtml(c.email)}</span>
+                            <strong>${escapeHtml(c.brandName || c.name)}</strong><br>
+                            <span style="font-size:11px; color:var(--text-muted);">${escapeHtml(c.email)} · ${escapeHtml(c.warehouse || 'Bodega DHL')}</span>
+                        </td>
+                        <td>
+                            <span class="badge ${pres.online ? 'badge-green' : 'badge-gray'}" title="${escapeHtml(pres.detail)}">
+                                <span class="presence-dot ${pres.online ? 'online' : 'offline'}"></span>${escapeHtml(pres.label)}
+                            </span>
                         </td>
                         <td><span class="pwd-mono">${showPasswords ? escapeHtml(c.password) : '••••••••'}</span></td>
-                        <td><span class="badge badge-gray">${count}</span></td>
+                        <td><span class="badge badge-dhl">${count}</span></td>
                         <td style="text-align:right; white-space:nowrap;" onclick="event.stopPropagation()">
                             <button type="button" class="btn btn-outline btn-xs" onclick="openClientModal('${escapeHtml(c.email)}')">Editar</button>
-                            ${!isProtected ? `<button type="button" class="btn btn-danger-outline btn-xs" onclick="requestDeleteClient('${escapeHtml(c.email)}')">Eliminar</button>` : ''}
+                            <button type="button" class="btn btn-yellow btn-xs" onclick="openManualOrderModal('${escapeHtml(c.email)}')">+ Pedido</button>
                         </td>
                     </tr>
                 `;
@@ -1913,33 +2101,58 @@
             document.getElementById('dossier-content').classList.remove('hidden');
 
             const cOrders = ordersDB.filter(o => normalizeEmail(o.clientEmail) === client.email);
+            const cInv = inventoryDB.filter(i => normalizeEmail(i.ownerEmail) === client.email);
+            const totalStock = cInv.reduce((s, i) => s + Number(i.stock || 0), 0);
             const totalKg = cOrders.reduce((s, o) => s + Number(o.totalWeight || 0), 0);
             const totalSpend = cOrders.reduce((s, o) => s + Number(o.totalMXN || 0), 0);
+            const pres = getClientPresenceInfo(client);
 
-            document.getElementById('dos-name').textContent = client.name;
-            document.getElementById('dos-email').textContent = client.email;
+            document.getElementById('dos-name').textContent = client.brandName || client.name;
+            document.getElementById('dos-email').textContent = `${client.name} · ${client.email}`;
+            document.getElementById('dos-meta').textContent = `RFC: ${client.rfc || '-'} · Giro: ${client.sector || '-'} · ${client.warehouse || 'Bodega DHL'}`;
             document.getElementById('dos-pass').textContent = client.password;
+            document.getElementById('dos-presence-badge').innerHTML = `
+                <span class="badge ${pres.online ? 'badge-green' : 'badge-gray'}">
+                    <span class="presence-dot ${pres.online ? 'online' : 'offline'}"></span>${escapeHtml(pres.label)}
+                </span>
+                <div style="font-size:10.5px; color:var(--text-muted); margin-top:2px;">${escapeHtml(pres.detail)}</div>
+            `;
+
+            document.getElementById('dos-stock-count').textContent = `${totalStock} pzas (${cInv.length} SKUs)`;
             document.getElementById('dos-orders-count').textContent = cOrders.length;
             document.getElementById('dos-weight').textContent = `${totalKg.toLocaleString('es-MX')} kg`;
             document.getElementById('dos-spend').textContent = `$${totalSpend.toLocaleString('es-MX', { maximumFractionDigits: 0 })}`;
 
+            const invListEl = document.getElementById('dos-inventory-list');
+            if (!cInv.length) {
+                invListEl.innerHTML = `<div style="font-size:12px; color:var(--text-muted); padding:10px; background:#F4F4F5; border-radius:8px;">Sin productos en bodega aún.</div>`;
+            } else {
+                invListEl.innerHTML = cInv.map(item => `
+                    <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 10px; background:#FFFBEB; border:1px solid #FDE68A; border-radius:8px; margin-bottom:6px; font-size:12px;">
+                        <div><strong>${escapeHtml(item.sku)}</strong> — ${escapeHtml(item.name)}</div>
+                        <div><strong>${item.stock} pzas</strong> · ${item.unitWeight} kg/u</div>
+                    </div>
+                `).join('');
+            }
+
             const listEl = document.getElementById('dos-orders-list');
             if (!cOrders.length) {
-                listEl.innerHTML = `<div style="font-size:12.5px; color:var(--text-muted); padding:16px; background:#F8FAFC; border-radius:8px;">Este cliente aún no tiene pedidos registrados.</div>`;
+                listEl.innerHTML = `<div style="font-size:12.5px; color:var(--text-muted); padding:14px; background:#F4F4F5; border-radius:8px;">Este cliente aún no tiene pedidos registrados.</div>`;
                 return;
             }
 
             listEl.innerHTML = cOrders.map(o => `
                 <div class="inline-order-card">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
                         <strong>${escapeHtml(o.folio)} · ${escapeHtml(o.origin)} → ${escapeHtml(o.dest)}</strong>
                         <span class="badge ${getStatusBadgeClass(o.status)}">${escapeHtml(o.status)}</span>
                     </div>
-                    <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+                    <div style="font-size:11.5px; color:var(--text-secondary); margin-bottom:6px;">${escapeHtml(o.itemsSummary || '')}</div>
+                    <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:8px;">
                         ${o.totalWeight} kg · ${escapeHtml(o.totalFormatted || formatMXN(o.totalMXN))} · ${escapeHtml(o.date)}
                     </div>
                     <div style="display:flex; gap:8px;">
-                        <select id="dos-sel-${escapeHtml(o.folio)}" class="form-control" style="padding:6px 8px; font-size:12px;">
+                        <select id="dos-sel-${escapeHtml(o.folio)}" class="form-control" style="padding:5px 8px; font-size:12px;">
                             ${ORDER_STATUSES.map(st => `<option value="${escapeHtml(st)}" ${st === o.status ? 'selected' : ''}>${escapeHtml(st)}</option>`).join('')}
                         </select>
                         <button type="button" class="btn btn-primary btn-xs" onclick="quickUpdateClientOrder('${escapeHtml(o.folio)}')">Aplicar</button>
@@ -1958,16 +2171,14 @@
             const now = new Date();
             const dateStr = now.toLocaleDateString('es-MX') + ' ' + now.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
 
-            const updatedOrder = {
+            await setDoc(publicDocRef('dhl_orders', folio), {
                 ...order,
                 status: newStatus,
                 timeline: [
                     ...(order.timeline || []),
-                    { date: dateStr, status: newStatus, location: 'Control Center DHL', note: `Actualización de estatus a ${newStatus}`, by: currentStaff.email }
+                    { date: dateStr, status: newStatus, location: 'Torre de Control DHL', note: `Actualización de estatus a ${newStatus}`, by: currentStaff.email }
                 ]
-            };
-
-            await setDoc(publicDocRef('dhl_orders', folio), updatedOrder);
+            });
             await logAudit(folio, `Cambio rápido de estatus a "${newStatus}" desde expediente`);
             showToast(`Pedido ${folio} actualizado a "${newStatus}".`);
         }
@@ -1977,13 +2188,20 @@
             if (editEmail) {
                 const c = clientsDB.find(u => u.email === normalizeEmail(editEmail));
                 if (!c) return;
-                document.getElementById('client-modal-title').textContent = 'Editar Cliente';
+                document.getElementById('client-modal-title').textContent = 'Editar Datos de Marca / Cliente';
+                document.getElementById('cm-brand').value = c.brandName || c.name;
+                document.getElementById('cm-rfc').value = c.rfc || '';
+                document.getElementById('cm-sector').value = c.sector || 'Retail y Comercio';
+                document.getElementById('cm-warehouse').value = c.warehouse || 'CDMX — Hub Cuautitlán Izcalli';
                 document.getElementById('cm-name').value = c.name;
                 document.getElementById('cm-email').value = c.email;
                 document.getElementById('cm-email').readOnly = true;
                 document.getElementById('cm-pass').value = c.password;
             } else {
-                document.getElementById('client-modal-title').textContent = 'Registrar Nuevo Cliente';
+                document.getElementById('client-modal-title').textContent = 'Registrar Nueva Marca / Cliente';
+                document.getElementById('cm-brand').value = '';
+                document.getElementById('cm-rfc').value = '';
+                document.getElementById('cm-sector').value = 'Calzado y Ropa Deportiva';
                 document.getElementById('cm-name').value = '';
                 document.getElementById('cm-email').value = '';
                 document.getElementById('cm-email').readOnly = false;
@@ -1995,110 +2213,102 @@
         async function saveClientForm(e) {
             if (e) e.preventDefault();
             if (!cloudReady) return;
+            const brandName = document.getElementById('cm-brand').value.trim();
+            const rfc = document.getElementById('cm-rfc').value.trim().toUpperCase();
+            const sector = document.getElementById('cm-sector').value.trim();
+            const warehouse = document.getElementById('cm-warehouse').value;
             const name = document.getElementById('cm-name').value.trim();
             const email = normalizeEmail(document.getElementById('cm-email').value);
             const password = document.getElementById('cm-pass').value;
             const isEdit = !!document.getElementById('cm-original-email').value;
 
             await setDoc(publicDocRef('dhl_clients', emailToDocId(email)), {
-                name, email, password, createdAt: new Date().toISOString()
-            });
-            await logAudit(email, isEdit ? 'Datos de cliente actualizados' : 'Nuevo cliente registrado desde Control Center');
+                brandName, rfc, sector, warehouse, name, email, password, createdAt: new Date().toISOString()
+            }, { merge: true });
+            await logAudit(email, isEdit ? `Datos actualizados de marca ${brandName}` : `Nueva marca registrada: ${brandName}`);
             closeModal('client-modal');
-            showToast(`Cliente ${email} guardado en la nube.`);
-        }
-
-        function requestDeleteClient(email) {
-            const target = normalizeEmail(email);
-            if (target === MASTER_ADMIN_EMAIL && !isMasterAdmin()) {
-                return showToast('No tienes permiso para eliminar datos del administrador maestro.');
-            }
-            openConfirmModal(
-                'Eliminar Cuenta de Cliente',
-                `¿Deseas eliminar permanentemente al cliente ${target} de la base de datos en la nube?`,
-                async () => {
-                    await deleteDoc(publicDocRef('dhl_clients', emailToDocId(target)));
-                    await logAudit(target, 'Cuenta de cliente eliminada');
-                    if (selectedClientEmail === target) selectedClientEmail = null;
-                    showToast(`Cliente ${target} eliminado.`);
-                }
-            );
+            showToast(`Marca ${brandName} guardada en la nube.`);
         }
 
         /* -------------------------------------------------------------------------
-           8. HISTORIAL MAESTRO, PEDIDOS MANUALES, AUDITORÍA Y RESPALDO JSON
+           9. DESPACHAR PEDIDO EN NOMBRE DEL CLIENTE (CON PICKING DE SU BODEGA)
            ------------------------------------------------------------------------- */
-        function switchHistoryTab(tab) {
-            document.getElementById('htab-orders').classList.toggle('active', tab === 'orders');
-            document.getElementById('htab-audit').classList.toggle('active', tab === 'audit');
-            document.getElementById('history-orders-panel').classList.toggle('hidden', tab !== 'orders');
-            document.getElementById('history-audit-panel').classList.toggle('hidden', tab !== 'audit');
-        }
-
-        function renderMasterHistory() {
-            const q = (document.getElementById('hist-search').value || '').trim().toLowerCase();
-            const st = document.getElementById('hist-status-filter').value;
-            const list = ordersDB.filter(o => {
-                const matchText = !q ||
-                    (o.folio || '').toLowerCase().includes(q) ||
-                    (o.clientEmail || '').toLowerCase().includes(q) ||
-                    `${o.origin} ${o.dest}`.toLowerCase().includes(q);
-                const matchStatus = !st || o.status === st;
-                return matchText && matchStatus;
-            });
-
-            const tbody = document.getElementById('master-history-tbody');
-            if (!list.length) {
-                tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:28px; color:var(--text-muted);">Sin pedidos que coincidan con el filtro.</td></tr>`;
-                return;
-            }
-
-            tbody.innerHTML = list.map(o => {
-                const isProtected = normalizeEmail(o.clientEmail) === MASTER_ADMIN_EMAIL && !isMasterAdmin();
-                return `
-                    <tr>
-                        <td><strong>${escapeHtml(o.folio)}</strong></td>
-                        <td>${escapeHtml(o.date || '-')}</td>
-                        <td>${escapeHtml(o.clientEmail || '-')}</td>
-                        <td>${escapeHtml(o.origin)} → ${escapeHtml(o.dest)}</td>
-                        <td>${Number(o.totalWeight || 0).toLocaleString('es-MX')} kg</td>
-                        <td>${escapeHtml(o.totalFormatted || formatMXN(o.totalMXN))}</td>
-                        <td><span class="badge ${getStatusBadgeClass(o.status)}">${escapeHtml(o.status)}</span></td>
-                        <td style="text-align:right; white-space:nowrap;">
-                            <button type="button" class="btn btn-outline btn-xs" onclick="openWaybill('${escapeHtml(o.folio)}')">Editar</button>
-                            <button type="button" class="btn btn-outline btn-xs" onclick="openManifest('${escapeHtml(o.folio)}')">Manifiesto</button>
-                            ${!isProtected ? `<button type="button" class="btn btn-danger-outline btn-xs" onclick="requestDeleteOrder('${escapeHtml(o.folio)}')">Eliminar</button>` : ''}
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        function requestDeleteOrder(folio) {
-            const order = ordersDB.find(o => o.folio === folio);
-            if (!order) return;
-            if (normalizeEmail(order.clientEmail) === MASTER_ADMIN_EMAIL && !isMasterAdmin()) {
-                return showToast('No tienes permiso para eliminar pedidos del administrador maestro.');
-            }
-            openConfirmModal(
-                'Eliminar Pedido',
-                `¿Eliminar permanentemente la guía ${folio} de la base de datos en la nube?`,
-                async () => {
-                    await deleteDoc(publicDocRef('dhl_orders', folio));
-                    await logAudit(folio, 'Pedido eliminado de la base de datos');
-                    if (activeWaybillFolio === folio) activeWaybillFolio = null;
-                    showToast(`Guía ${folio} eliminada.`);
-                }
-            );
-        }
-
-        function openManualOrderModal() {
+        function openManualOrderModal(preselectEmail = '') {
             const sel = document.getElementById('mo-client');
             if (!clientsDB.length) {
                 return showToast('Primero registra al menos un cliente para asignarle el pedido.');
             }
-            sel.innerHTML = clientsDB.map(c => `<option value="${escapeHtml(c.email)}">${escapeHtml(c.name)} (${escapeHtml(c.email)})</option>`).join('');
+            sel.innerHTML = clientsDB.map(c =>
+                `<option value="${escapeHtml(c.email)}">${escapeHtml(c.brandName || c.name)} (${escapeHtml(c.email)})</option>`
+            ).join('');
+            if (preselectEmail) sel.value = normalizeEmail(preselectEmail);
+
+            adminPickedItems = {};
+            renderAdminOrderPicking();
             document.getElementById('manual-order-modal').classList.remove('hidden');
+        }
+
+        function renderAdminOrderPicking() {
+            const clientEmail = normalizeEmail(document.getElementById('mo-client').value);
+            const client = clientsDB.find(c => c.email === clientEmail);
+            if (client && client.warehouse) {
+                document.getElementById('mo-origin').value = client.warehouse;
+            }
+
+            const items = inventoryDB.filter(i => normalizeEmail(i.ownerEmail) === clientEmail);
+            const wrap = document.getElementById('mo-picking-list');
+            if (!items.length) {
+                wrap.innerHTML = `<div style="font-size:12px; color:var(--text-muted); padding:8px;">Esta marca no tiene SKUs en bodega; puedes llenar piezas, peso y total manualmente abajo.</div>`;
+                return;
+            }
+
+            wrap.innerHTML = items.map(item => {
+                const maxStock = Number(item.stock || 0);
+                const cur = Math.min(maxStock, Number(adminPickedItems[item.id] || 0));
+                adminPickedItems[item.id] = cur;
+                return `
+                    <div class="admin-pick-row">
+                        <div>
+                            <strong style="font-size:12px;">${escapeHtml(item.name)}</strong>
+                            <div style="font-size:11px; color:var(--text-muted);">${escapeHtml(item.sku)} · Stock: ${maxStock} pzas · ${item.unitWeight} kg/u</div>
+                        </div>
+                        <div style="font-size:11.5px; font-weight:700;">${(cur * item.unitWeight).toFixed(1)} kg</div>
+                        <div>
+                            <input type="number" class="form-control" style="padding:4px 6px; text-align:center;"
+                                value="${cur}" min="0" max="${maxStock}" ${maxStock === 0 ? 'disabled' : ''}
+                                oninput="updateAdminPick('${escapeHtml(item.id)}', this.value, ${maxStock})">
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateAdminPick(itemId, rawVal, maxStock) {
+            let v = parseInt(rawVal, 10);
+            if (isNaN(v) || v < 0) v = 0;
+            if (v > maxStock) v = maxStock;
+            adminPickedItems[itemId] = v;
+
+            const clientEmail = normalizeEmail(document.getElementById('mo-client').value);
+            const items = inventoryDB.filter(i => normalizeEmail(i.ownerEmail) === clientEmail);
+
+            let totalPieces = 0;
+            let totalKg = 0;
+            items.forEach(it => {
+                const q = Number(adminPickedItems[it.id] || 0);
+                if (q > 0) {
+                    totalPieces += q;
+                    totalKg += q * Number(it.unitWeight || 0);
+                }
+            });
+
+            if (totalPieces > 0) {
+                document.getElementById('mo-pieces').value = totalPieces;
+                document.getElementById('mo-weight').value = Math.max(1, Number(totalKg.toFixed(1)));
+                const estTotal = Math.round((280 + Math.max(1, totalKg) * 58) * 1.16);
+                document.getElementById('mo-total').value = estTotal;
+            }
+            renderAdminOrderPicking();
         }
 
         async function saveManualOrder(e) {
@@ -2113,12 +2323,27 @@
             const status = document.getElementById('mo-status').value;
             const origin = document.getElementById('mo-origin').value.trim();
 
+            const pickedList = [];
+            const clientInv = inventoryDB.filter(i => normalizeEmail(i.ownerEmail) === clientEmail);
+            for (const it of clientInv) {
+                const q = Number(adminPickedItems[it.id] || 0);
+                if (q > 0) {
+                    pickedList.push({ id: it.id, sku: it.sku, name: it.name, qty: q, unitWeight: it.unitWeight, unitPrice: it.unitPrice });
+                    const newStock = Math.max(0, Number(it.stock) - q);
+                    await setDoc(publicDocRef('dhl_inventory', it.id), { ...it, stock: newStock });
+                }
+            }
+
+            const itemsSummary = pickedList.length
+                ? pickedList.map(p => `${p.qty}x ${p.name}`).join(', ')
+                : `${document.getElementById('mo-pieces').value} pieza(s) gestionadas por DHL`;
+
             const order = {
                 folio,
-                authCode: 'MAN-' + Math.floor(100000 + Math.random() * 899999),
+                authCode: 'OPS-' + Math.floor(100000 + Math.random() * 899999),
                 createdTs: Date.now(),
                 date: dateStr,
-                clientName: client ? client.name : clientEmail,
+                clientName: client ? (client.brandName || client.name) : clientEmail,
                 clientEmail,
                 origin,
                 dest: document.getElementById('mo-dest').value.trim(),
@@ -2130,102 +2355,106 @@
                 discountMXN: 0,
                 totalMXN,
                 totalFormatted: `${formatMXN(totalMXN)} MXN`,
-                paymentMethod: 'Registro Operativo DHL',
+                items: pickedList,
+                itemsSummary,
+                paymentMethod: 'Orden Ejecutada por Personal DHL',
                 paymentStatus: 'PAGADO',
                 status,
-                timeline: [{ date: dateStr, status, location: origin, note: 'Pedido creado por personal DHL', by: currentStaff.email }]
+                timeline: [{
+                    date: dateStr,
+                    status,
+                    location: origin,
+                    note: `Despachado por personal DHL en nombre del cliente: ${itemsSummary}`,
+                    by: currentStaff.email
+                }]
             };
 
             await setDoc(publicDocRef('dhl_orders', folio), order);
-            await logAudit(folio, `Pedido manual creado para ${clientEmail}`);
+            await logAudit(folio, `Despacho generado en nombre de ${clientEmail}: ${itemsSummary}`);
             closeModal('manual-order-modal');
-            showToast(`Pedido ${folio} creado y sincronizado en la nube.`);
+            showToast(`Guía ${folio} generada y sincronizada con ${clientEmail}.`);
+        }
+
+        /* -------------------------------------------------------------------------
+           10. HISTORIAL MAESTRO Y AUDITORÍA INMUTABLE (SIN BORRADO)
+           ------------------------------------------------------------------------- */
+        function switchHistoryTab(tab) {
+            document.getElementById('htab-orders').classList.toggle('active', tab === 'orders');
+            document.getElementById('htab-audit').classList.toggle('active', tab === 'audit');
+            document.getElementById('history-orders-panel').classList.toggle('hidden', tab !== 'orders');
+            document.getElementById('history-audit-panel').classList.toggle('hidden', tab !== 'audit');
+        }
+
+        function renderMasterHistory() {
+            const q = (document.getElementById('hist-search')?.value || '').trim().toLowerCase();
+            const st = document.getElementById('hist-status-filter')?.value || '';
+            const list = ordersDB.filter(o => {
+                const matchText = !q ||
+                    (o.folio || '').toLowerCase().includes(q) ||
+                    (o.clientName || '').toLowerCase().includes(q) ||
+                    (o.clientEmail || '').toLowerCase().includes(q) ||
+                    (o.itemsSummary || '').toLowerCase().includes(q) ||
+                    `${o.origin} ${o.dest}`.toLowerCase().includes(q);
+                const matchStatus = !st || o.status === st;
+                return matchText && matchStatus;
+            });
+
+            const tbody = document.getElementById('master-history-tbody');
+            if (!tbody) return;
+            if (!list.length) {
+                tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:28px; color:var(--text-muted);">Sin pedidos que coincidan con el filtro.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = list.map(o => `
+                <tr>
+                    <td><strong>${escapeHtml(o.folio)}</strong></td>
+                    <td>${escapeHtml(o.date || '-')}</td>
+                    <td><strong>${escapeHtml(o.clientName || '-')}</strong><br><span style="font-size:11px; color:var(--text-muted);">${escapeHtml(o.clientEmail || '')}</span></td>
+                    <td>${escapeHtml(o.itemsSummary || '-')}</td>
+                    <td>${escapeHtml(o.origin)} → ${escapeHtml(o.dest)}</td>
+                    <td>${Number(o.totalWeight || 0).toLocaleString('es-MX')} kg</td>
+                    <td>${escapeHtml(o.totalFormatted || formatMXN(o.totalMXN))}</td>
+                    <td><span class="badge ${getStatusBadgeClass(o.status)}">${escapeHtml(o.status)}</span></td>
+                    <td style="text-align:right; white-space:nowrap;">
+                        <button type="button" class="btn btn-outline btn-xs" onclick="openWaybill('${escapeHtml(o.folio)}')">Gestionar</button>
+                        <button type="button" class="btn btn-yellow btn-xs" onclick="openManifest('${escapeHtml(o.folio)}')">Manifiesto</button>
+                    </td>
+                </tr>
+            `).join('');
         }
 
         function renderAuditLog() {
-            document.getElementById('audit-count-badge').textContent = `${auditDB.length} registros`;
+            document.getElementById('audit-count-badge').textContent = `${auditDB.length} registros inmutables`;
             const tbody = document.getElementById('audit-tbody');
+            if (!tbody) return;
             if (!auditDB.length) {
-                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:26px; color:var(--text-muted);">No hay eventos registrados en la bitácora.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; padding:26px; color:var(--text-muted);">No hay eventos registrados aún.</td></tr>`;
                 return;
             }
-            tbody.innerHTML = auditDB.map(a => {
-                const isProtected = normalizeEmail(a.staffEmail) === MASTER_ADMIN_EMAIL && !isMasterAdmin();
-                return `
-                    <tr>
-                        <td>${escapeHtml(a.date)}</td>
-                        <td><strong>${escapeHtml(a.staffEmail)}</strong></td>
-                        <td>${escapeHtml(a.target)}</td>
-                        <td>${escapeHtml(a.action)}</td>
-                        <td style="text-align:right;">
-                            ${!isProtected ? `<button type="button" class="btn btn-danger-outline btn-xs" onclick="requestDeleteAudit('${escapeHtml(a.id)}')">Eliminar</button>` : '<span class="badge badge-gray">Protegido</span>'}
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        function requestDeleteAudit(id) {
-            const rec = auditDB.find(a => a.id === id);
-            if (!rec) return;
-            if (normalizeEmail(rec.staffEmail) === MASTER_ADMIN_EMAIL && !isMasterAdmin()) {
-                return showToast('Solo el administrador maestro puede eliminar sus registros de auditoría.');
-            }
-            openConfirmModal('Eliminar Registro de Auditoría', '¿Deseas eliminar este registro de la bitácora?', async () => {
-                await deleteDoc(publicDocRef('dhl_audit', id));
-                showToast('Registro de auditoría eliminado.');
-            });
-        }
-
-        function clearAuditLog() {
-            if (!isMasterAdmin()) return;
-            openConfirmModal('Vaciar Bitácora Completa', '¿Eliminar todos los registros de la bitácora de auditoría?', async () => {
-                for (const rec of auditDB) {
-                    await deleteDoc(publicDocRef('dhl_audit', rec.id));
-                }
-                showToast('Bitácora vaciada.');
-            });
+            tbody.innerHTML = auditDB.map(a => `
+                <tr>
+                    <td>${escapeHtml(a.date)}</td>
+                    <td><strong>${escapeHtml(a.staffEmail)}</strong></td>
+                    <td><span class="badge badge-dhl">${escapeHtml(a.target)}</span></td>
+                    <td>${escapeHtml(a.action)}</td>
+                </tr>
+            `).join('');
         }
 
         function exportDatabaseJSON() {
-            const payload = { exportedAt: new Date().toISOString(), staff: staffDB, clients: clientsDB, orders: ordersDB, audit: auditDB };
+            const payload = { exportedAt: new Date().toISOString(), staff: staffDB, clients: clientsDB, inventory: inventoryDB, orders: ordersDB, audit: auditDB };
             const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `dhl_smartchain_backup_${Date.now()}.json`;
+            a.download = `dhl_control_center_respaldo_${Date.now()}.json`;
             a.click();
             URL.revokeObjectURL(url);
         }
 
-        function importDatabaseJSON(event) {
-            const file = event.target.files[0];
-            if (!file || !cloudReady) return;
-            const reader = new FileReader();
-            reader.onload = async (ev) => {
-                try {
-                    const data = JSON.parse(ev.target.result);
-                    if (Array.isArray(data.clients)) {
-                        for (const c of data.clients) {
-                            if (c.email) await setDoc(publicDocRef('dhl_clients', emailToDocId(c.email)), { ...c, email: normalizeEmail(c.email) });
-                        }
-                    }
-                    if (Array.isArray(data.orders)) {
-                        for (const o of data.orders) {
-                            if (o.folio) await setDoc(publicDocRef('dhl_orders', o.folio), o);
-                        }
-                    }
-                    await logAudit('Base de Datos', 'Importación de respaldo JSON a la nube');
-                    showToast('Respaldo JSON importado a la nube.');
-                } catch (_) {
-                    showToast('El archivo JSON no es válido.');
-                }
-            };
-            reader.readAsText(file);
-        }
-
         /* -------------------------------------------------------------------------
-           9. DIRECTORIO DE CUENTAS (STAFF DHL + CLIENTES)
+           11. DIRECTORIO DE CUENTAS (STAFF DHL + CLIENTES SIN ELIMINACIÓN)
            ------------------------------------------------------------------------- */
         function switchDirTab(tab) {
             document.getElementById('dtab-staff').classList.toggle('active', tab === 'staff');
@@ -2237,21 +2466,19 @@
         function renderStaffDirectory() {
             document.getElementById('staff-count-badge').textContent = `${staffDB.length} cuenta${staffDB.length === 1 ? '' : 's'}`;
             const tbody = document.getElementById('staff-dir-tbody');
+            if (!tbody) return;
             tbody.innerHTML = staffDB.map(s => {
                 const isMasterRow = s.email === MASTER_ADMIN_EMAIL;
-                const canDelete = !isMasterRow && s.email !== currentStaff.email;
                 return `
                     <tr>
                         <td>
                             <strong>${escapeHtml(s.email)}</strong>
-                            ${isMasterRow ? '<span class="badge badge-yellow" style="margin-left:6px;">Maestro</span>' : ''}
+                            ${isMasterRow ? '<span class="badge badge-dhl" style="margin-left:6px;">Maestro</span>' : ''}
                         </td>
                         <td><span class="pwd-mono">${isMasterRow && !isMasterAdmin() ? '••••••••••••' : escapeHtml(s.password)}</span></td>
                         <td>${escapeHtml(s.role || 'Personal DHL')}</td>
                         <td>${escapeHtml(s.createdAt || '-')}</td>
-                        <td style="text-align:right;">
-                            ${canDelete ? `<button type="button" class="btn btn-danger-outline btn-xs" onclick="requestDeleteStaff('${escapeHtml(s.email)}')">Eliminar</button>` : '<span class="badge badge-gray">Protegida</span>'}
-                        </td>
+                        <td><span class="badge badge-green">Activo Permanente</span></td>
                     </tr>
                 `;
             }).join('');
@@ -2279,40 +2506,31 @@
             showToast(`Personal autorizado ${email} registrado en la nube.`);
         }
 
-        function requestDeleteStaff(email) {
-            const target = normalizeEmail(email);
-            if (target === MASTER_ADMIN_EMAIL) {
-                return showToast('La cuenta maestra admin.dhl.supplychain@gmail.com no puede ser eliminada.');
-            }
-            openConfirmModal(
-                'Revocar Acceso de Personal DHL',
-                `¿Eliminar la cuenta de personal autorizado ${target}?`,
-                async () => {
-                    await deleteDoc(publicDocRef('dhl_staff', emailToDocId(target)));
-                    await logAudit(target, 'Acceso de personal autorizado eliminado');
-                    showToast(`Cuenta ${target} eliminada.`);
-                }
-            );
-        }
-
         function renderClientDirectory() {
             const tbody = document.getElementById('dir-clients-tbody');
+            if (!tbody) return;
             if (!clientsDB.length) {
-                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:26px; color:var(--text-muted);">No hay clientes registrados.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:26px; color:var(--text-muted);">No hay clientes registrados.</td></tr>`;
                 return;
             }
             tbody.innerHTML = clientsDB.map(c => {
                 const count = ordersDB.filter(o => normalizeEmail(o.clientEmail) === c.email).length;
-                const isProtected = c.email === MASTER_ADMIN_EMAIL && !isMasterAdmin();
+                const pres = getClientPresenceInfo(c);
                 return `
                     <tr>
-                        <td><strong>${escapeHtml(c.name)}</strong></td>
+                        <td><strong>${escapeHtml(c.brandName || c.name)}</strong><br><span style="font-size:11px; color:var(--text-muted);">${escapeHtml(c.name)}</span></td>
+                        <td>${escapeHtml(c.rfc || '-')}<br><span style="font-size:11px; color:var(--text-muted);">${escapeHtml(c.warehouse || '-')}</span></td>
                         <td>${escapeHtml(c.email)}</td>
+                        <td>
+                            <span class="badge ${pres.online ? 'badge-green' : 'badge-gray'}" title="${escapeHtml(pres.detail)}">
+                                <span class="presence-dot ${pres.online ? 'online' : 'offline'}"></span>${escapeHtml(pres.label)}
+                            </span>
+                        </td>
                         <td><span class="pwd-mono">${showPasswords ? escapeHtml(c.password) : '••••••••'}</span></td>
                         <td>${count}</td>
                         <td style="text-align:right; white-space:nowrap;">
                             <button type="button" class="btn btn-outline btn-xs" onclick="openClientModal('${escapeHtml(c.email)}')">Editar</button>
-                            ${!isProtected ? `<button type="button" class="btn btn-danger-outline btn-xs" onclick="requestDeleteClient('${escapeHtml(c.email)}')">Eliminar</button>` : ''}
+                            <button type="button" class="btn btn-yellow btn-xs" onclick="openManualOrderModal('${escapeHtml(c.email)}')">+ Pedido</button>
                         </td>
                     </tr>
                 `;
@@ -2320,7 +2538,7 @@
         }
 
         /* -------------------------------------------------------------------------
-           10. MANIFIESTO Y MODAL DE CONFIRMACIÓN
+           12. MANIFIESTO IMPRIMIBLE
            ------------------------------------------------------------------------- */
         function openActiveManifest() {
             if (activeWaybillFolio) openManifest(activeWaybillFolio);
@@ -2330,6 +2548,7 @@
             const o = ordersDB.find(x => x.folio === folio);
             if (!o) return;
             document.getElementById('man-folio').textContent = o.folio;
+            document.getElementById('man-items').textContent = o.itemsSummary || `${o.pieces || 1} pieza(s)`;
             document.getElementById('man-date').textContent = o.date || '-';
             document.getElementById('man-status').textContent = o.status || '-';
             document.getElementById('man-client').textContent = o.clientName || '-';
@@ -2341,29 +2560,17 @@
             document.getElementById('manifest-modal').classList.remove('hidden');
         }
 
-        function openConfirmModal(title, message, onConfirm) {
-            document.getElementById('confirm-title').textContent = title;
-            document.getElementById('confirm-message').textContent = message;
-            pendingConfirmAction = onConfirm;
-            document.getElementById('confirm-modal').classList.remove('hidden');
-        }
-
-        async function confirmModalProceed() {
-            const fn = pendingConfirmAction;
-            pendingConfirmAction = null;
-            closeModal('confirm-modal');
-            if (typeof fn === 'function') await fn();
-        }
-
         function closeModal(id) {
             document.getElementById(id).classList.add('hidden');
         }
 
-        // Exponer funciones al ámbito global para eventos HTML
         Object.assign(window, {
             handleStaffLogin,
             handleStaffLogout,
             navigate,
+            handleAdminAddInventory,
+            adminAdjustStock,
+            renderAdminWarehouseTable,
             quickJumpWaybill,
             openWaybill,
             renderWaybillSearchList,
@@ -2376,26 +2583,20 @@
             quickUpdateClientOrder,
             openClientModal,
             saveClientForm,
-            requestDeleteClient,
+            openManualOrderModal,
+            renderAdminOrderPicking,
+            updateAdminPick,
+            saveManualOrder,
             switchHistoryTab,
             renderMasterHistory,
-            requestDeleteOrder,
-            openManualOrderModal,
-            saveManualOrder,
-            requestDeleteAudit,
-            clearAuditLog,
             exportDatabaseJSON,
-            importDatabaseJSON,
             switchDirTab,
             handleAddStaff,
-            requestDeleteStaff,
             openActiveManifest,
             openManifest,
-            confirmModalProceed,
             closeModal
         });
 
-        // Iniciar conexión inmediatamente al cargar el módulo
         initCloudPromise = initCloud();
     </script>
 </body>
