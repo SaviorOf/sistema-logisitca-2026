@@ -1935,9 +1935,18 @@
         }
 
         async function saveWaybillUpdate() {
-            if (!activeWaybillFolio || !cloudReady) return;
+            if (!activeWaybillFolio) return;
+            if (initCloudPromise) await initCloudPromise;
+            if (!cloudReady || !db) {
+                showToast('Conectando con la nube DHL, intenta de nuevo en un segundo.');
+                return;
+            }
+
             const order = ordersDB.find(o => o.folio === activeWaybillFolio);
-            if (!order) return;
+            if (!order) {
+                showToast('No se encontró la guía seleccionada.');
+                return;
+            }
 
             const newStatus = document.getElementById('wb-new-status').value;
             const newLoc = document.getElementById('wb-new-location').value.trim() || 'Hub Logístico DHL';
@@ -1955,15 +1964,28 @@
                 by: currentStaff ? currentStaff.name : 'Personal DHL'
             });
 
-            await setDoc(publicDocRef('dhl_orders', order.folio), {
+            const cleanPayload = JSON.parse(JSON.stringify({
                 ...order,
+                folio: order.folio,
                 status: newStatus,
                 timeline: updatedTimeline
-            });
+            }));
 
-            await logAudit('Actualización de Guía', order.folio, `Estatus: ${newStatus} | ${newLoc} | ${newNote}`);
-            document.getElementById('wb-new-note').value = '';
-            showToast(`Guía ${order.folio} actualizada y notificada al cliente.`);
+            try {
+                await setDoc(publicDocRef('dhl_orders', order.folio), cleanPayload, { merge: true });
+                const idx = ordersDB.findIndex(o => o.folio === order.folio);
+                if (idx !== -1) ordersDB[idx] = cleanPayload;
+
+                await logAudit('Actualización de Guía', order.folio, `Estatus: ${newStatus} | ${newLoc} | ${newNote}`);
+                document.getElementById('wb-new-note').value = '';
+                openWaybill(order.folio);
+                renderMasterHistory();
+                updateKPIs();
+                showToast(`Guía ${order.folio} actualizada a "${newStatus}" y notificada al cliente.`);
+            } catch (err) {
+                console.error('Error al actualizar guía en Firebase:', err);
+                showToast('Error al guardar el estatus en la nube: ' + (err.message || 'revisa tu conexión'));
+            }
         }
 
         /* -------------------------------------------------------------------------
